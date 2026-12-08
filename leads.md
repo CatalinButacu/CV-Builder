@@ -16,6 +16,10 @@ Filled daily at 08:00 Bucharest by a Claude routine. Newest day first. Fit is sc
 
 ## Daily leads
 
+### 2026-12-08 - no new matches
+
+Searched ML Engineer (Iasi), C++/Qt Engineer (Iasi) and AI/LLM/RAG Engineer (remote Romania) via web search; snippets surfaced candidates (Grid Dynamics, Continental, GlobalLogic, APEX, Luxoft, Accesa, spektr, Levi9 (applied)), but WebFetch could not resolve www.griddynamics.com, www.globallogic.com or remotive.com (outside the session's allowed network domains), so none could be opened and verified and nothing was listed.
+
 ### 2026-12-07 - no new matches
 
 Searched ML Engineer (Iasi), C++ Engineer (Iasi hybrid) and AI/LLM/RAG Engineer (remote Romania) via web search; snippets surfaced candidates (Grid Dynamics, Continental, GlobalLogic, Magna Electronics, Bentley Systems, Blyncsy, Awin, Accesa, NTT DATA, Levi9 (applied)), but WebFetch could not resolve www.griddynamics.com, magnaelectronicsromania.teamtailor.com, job-boards.greenhouse.io or jobs.elementalimpact.com (outside the session's allowed network domains), so none could be opened and verified and nothing was listed.
