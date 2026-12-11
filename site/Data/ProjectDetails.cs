@@ -27,13 +27,18 @@ public static class ProjectDetails
                 ]),
             ]),
         ["smart-firewall"] = new(
-            "A collaborative intelligent firewall system featuring a CNN threat classifier and an RL adversarial agent, deployed on Ubuntu Server and Kali Linux.",
+            "A university team project: an intelligent firewall deployed on Ubuntu Server and Kali Linux. I built the module that turns live traffic into Snort rules.",
             [
                 new("My contribution",
                 [
+                    "A DBSCAN clustering module that analyzes runtime payloads to auto-generate Snort rules, reducing ML inference load.",
                     "System architecture.",
                     "Snort rule configuration.",
-                    "A DBSCAN clustering module that analyzes runtime payloads to auto-generate rules, reducing ML inference load.",
+                ]),
+                new("Team system",
+                [
+                    "A CNN threat classifier.",
+                    "An RL adversarial agent.",
                 ]),
             ]),
         ["hand-gesture"] = new(
