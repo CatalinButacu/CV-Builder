@@ -74,7 +74,7 @@ public static class Profile
 
     public static readonly Degree[] Education =
     [
-        new("Master of Science in Artificial Intelligence", "Technical University of Iași", "October 2024 – June 2026",
+        new("Master of Science in Artificial Intelligence", "Technical University of Iași", "October 2024 – January 2027 (expected)",
         [
             new("Advanced Coursework", "Machine Learning, Deep Learning, Natural Language Processing (NLP), Reinforcement Learning, Multi-Agent Systems, Cloud Computing, Big Data Techniques, Edge Computing Applications, Intelligent Cyber-Security"),
         ]),
