@@ -41,4 +41,26 @@ if [ "$fail" -eq 1 ]; then
     exit 1
 fi
 
+# Writing style (STYLE.md): check the staged CV and site text files.
+text_files=$(git diff --cached --name-only --diff-filter=ACMR |
+    grep -E '^(resume\.tex|site/(Data|Components|Pages)/[^/]+\.(cs|razor))$')
+
+[ -z "$text_files" ] && exit 0
+
+python_cmd=""
+for candidate in python python3; do
+    if "$candidate" -c "" >/dev/null 2>&1; then
+        python_cmd=$candidate
+        break
+    fi
+done
+
+if [ -z "$python_cmd" ]; then
+    echo "pre-commit: Python not found, so the writing style check cannot run."
+    exit 1
+fi
+
+# shellcheck disable=SC2086
+"$python_cmd" scripts/check_voice.py $text_files || exit 1
+
 exit 0
