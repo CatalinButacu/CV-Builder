@@ -76,3 +76,6 @@ node_modules/
 
 # Record of installed agent skills (the skills live in the ignored .claude/ folder)
 skills-lock.json
+
+# Python cache
+__pycache__/

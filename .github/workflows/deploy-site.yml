@@ -30,6 +30,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Check writing style (STYLE.md)
+        run: |
+          python3 -m unittest discover -s scripts -p "test_*.py"
+          python3 scripts/check_voice.py
+
       - name: Set up .NET
         uses: actions/setup-dotnet@v4
         with:
