@@ -42,17 +42,17 @@ public static class ProjectDetails
                 ]),
             ]),
         ["hand-gesture"] = new(
-            "A YOLOv5n object-detection pipeline for hand gesture recognition, trained on the HaGRID dataset.",
+            "A university team project: hand gesture recognition with YOLOv5n on an NXP i.MX board. I set up the board and ran the model live.",
             [
-                new("Edge deployment",
+                new("My contribution",
                 [
-                    "TensorFlow workflow optimised for NPU/CPU deployment via TFLite INT8 quantisation.",
-                    "Developed and benchmarked on Android OS for NXP i.MX.",
+                    "Set up the NXP i.MX board for model inference.",
+                    "Ran YOLOv5n live on both the CPU and the NPU.",
                 ]),
-                new("Reducing false positives",
+                new("Team work",
                 [
-                    "CLAHE contrast preprocessing.",
-                    "Temporal smoothing across frames.",
+                    "Training on a subset of the HaGRID dataset, with TFLite INT8 quantisation.",
+                    "CLAHE contrast preprocessing and temporal smoothing across frames to reduce false positives.",
                 ]),
             ]),
         ["med-assist"] = new(
