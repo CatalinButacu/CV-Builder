@@ -19,7 +19,7 @@ public static class Profile
         Email: "butacu.catalin@yahoo.com",
         LinkedIn: "https://ro.linkedin.com/in/catalin-butacu",
         GitHub: "https://github.com/CatalinButacu/",
-        Summary: "Software Engineer with 4 years of experience building desktop and enterprise software in C++ and Qt, with machine learning engineering experience gained through MSc study, certifications, and applied ML projects. Built computer vision, RAG, and agentic LLM applications covering model training, evaluation, inference, vector search, and edge deployment.");
+        Summary: "C++ software engineer with 4 years of experience building desktop and enterprise software in C++ and Qt, focused on taking AI models to production: from model training, to fast inference, to deployment on edge devices and in the cloud. Applied through MSc study, certifications, and projects: live CPU/NPU inference on NXP i.MX, a RAG service packaged with Docker and Terraform, and agentic LLM applications.");
 
     public static readonly Competency[] Competencies =
     [
