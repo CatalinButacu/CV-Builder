@@ -31,6 +31,8 @@
 \addtolength{\textheight}{1in}
 \urlstyle{rm}
 \definecolor{boldcolor}{gray}{0.25}
+\definecolor{accent}{HTML}{5D3F6A}      % purple: the profile photo background hue, with more colour
+\definecolor{accentdark}{HTML}{3E2A4A}  % darker shade of the same purple, for the name
 \newcommand{\lightbold}[1]{\textbf{\textcolor{boldcolor}{#1}}}
 
 % Contact Links
@@ -59,8 +61,8 @@
 \setlength{\tabcolsep}{0in}
 % Sections formatting
 \titleformat{\section}{
-  \vspace{-10pt}\scshape\raggedright\large\color{NavyBlue}
-}{}{0em}{}[\color{NavyBlue}\titlerule \vspace{-6pt}]
+  \vspace{-10pt}\scshape\raggedright\large\color{accent}
+}{}{0em}{}[\color{accent}\titlerule \vspace{-6pt}]
 %-----------------------------------------------------------------
 % Custom commands
 \newcommand{\resumeItem}[1]{\item\small{#1\vspace{0pt}}}
@@ -72,7 +74,7 @@
 \newcommand{\resumeSubheading}[4]{
   \vspace{-1pt}\item
     \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
-      \color{NavyBlue}\textbf{#1} & #2 \\ \lightbold{#3} & #4 \\
+      \color{accent}\textbf{#1} & #2 \\ \lightbold{#3} & #4 \\
     \end{tabular*}\vspace{-3pt}
 }
 \newcommand{\resumeSubheadingSimple}[2]{
@@ -113,7 +115,7 @@
     \begin{scope}
       \maprating{#2}{\mappedval}
       \clip (char.south west) rectangle ($(char.south west)!\mappedval!(char.south east) + (0, 2em)$);
-      \node[NavyBlue!70, inner sep=0pt] at (char) {\faStar};
+      \node[accent!70, inner sep=0pt] at (char) {\faStar};
     \end{scope}
   \end{tikzpicture}}%
 }
@@ -130,28 +132,28 @@
 %----------HEADING----------------------------------
 \begin{tikzpicture}[remember picture,overlay]
     % Light blue banner across the top
-    \fill[NavyBlue!12] (current page.north west) rectangle ([yshift=-3.5cm]current page.north east);
+    \fill[accent!12] (current page.north west) rectangle ([yshift=-3.5cm]current page.north east);
     
     % Name centered in the banner, slightly moved up
     \node[anchor=north] at ([yshift=-1.0cm]current page.north) {
-        \color{NavyBlue}\textbf{{\huge BUTACU IONEL-CATALIN}}
+        \color{accentdark}\textbf{{\huge BUTACU IONEL-CATALIN}}
     };
 
     % Subtitle clarifies target role for recruiters
     \node[anchor=north] at ([yshift=-1.68cm]current page.north) {
-      \color{NavyBlue!85}{\small Software Engineer | C++ | Machine Learning}
+      \color{accent!85}{\small Software Engineer | C++ | Machine Learning}
     };
     
      % Left wing: Portfolio aligned with the photo midpoint
      \node[anchor=east, align=right, font=\small] at ([xshift=-1.5cm, yshift=-3.52cm]current page.north) {
-       \textcolor{NavyBlue}{\faLinkedinSquare}~\href{\linkedinLink}{\lightbold{linkedin.com/in/catalin-butacu}} \\[4pt]
-       \textcolor{NavyBlue}{\faGithubSquare}~\href{\githubLink}{\lightbold{github.com/CatalinButacu}}
+       \textcolor{accent}{\faLinkedinSquare}~\href{\linkedinLink}{\lightbold{linkedin.com/in/catalin-butacu}} \\[4pt]
+       \textcolor{accent}{\faGithubSquare}~\href{\githubLink}{\lightbold{github.com/CatalinButacu}}
     };
     
      % Right wing: Contact info aligned with the photo midpoint
      \node[anchor=west, align=left, font=\small] at ([xshift=1.5cm, yshift=-3.52cm]current page.north) {
-       \href{\emailLink}{\lightbold{butacu.catalin@yahoo.com}}~\textcolor{NavyBlue}{\faEnvelopeSquare} \\[4pt]
-       \href{\phoneLink}{\lightbold{+40 753 320 964}}~\textcolor{NavyBlue}{\faPhoneSquare}
+       \href{\emailLink}{\lightbold{butacu.catalin@yahoo.com}}~\textcolor{accent}{\faEnvelopeSquare} \\[4pt]
+       \href{\phoneLink}{\lightbold{+40 753 320 964}}~\textcolor{accent}{\faPhoneSquare}
     };
 
      % Profile picture moved slightly lower to clear the subtitle
@@ -163,7 +165,7 @@
             \clip (0,0) circle (1.15cm);
             \node[anchor=center] at (0,0) {\includegraphics[width=2.55cm]{avatar-cb}};
           \end{scope}
-          \draw[NavyBlue!40, line width=0.7pt] (0,0) circle (1.25cm);
+          \draw[accent!40, line width=0.7pt] (0,0) circle (1.25cm);
        \end{tikzpicture}
     };
 \end{tikzpicture}
@@ -235,7 +237,7 @@
 \begin{itemize}[leftmargin=0.1in, label={}, noitemsep, topsep=0pt, parsep=0pt, partopsep=0pt]
     \item \small
     \begin{tabular}{@{} p{0.45\textwidth} @{\hspace{0.03\textwidth}} p{0.45\textwidth} @{}}
-     \color{NavyBlue}\textbf{Software Engineering}        & \color{NavyBlue}\textbf{Machine Learning \& AI} \\[2pt]
+     \color{accent}\textbf{Software Engineering}        & \color{accent}\textbf{Machine Learning \& AI} \\[2pt]
      $\circ$~C++/Qt Desktop \& Enterprise Development     & $\circ$~ML Model Training \& Evaluation \\[1pt]
      $\circ$~Software Architecture \& Design Patterns     & $\circ$~NLP, Generative AI \& Prompt Design \\[1pt]
      $\circ$~Production Debugging \& Root Cause Analysis  & $\circ$~Deep Learning \& Computer Vision \\[1pt]
@@ -248,13 +250,13 @@
 \begin{itemize}[leftmargin=0.15in, label={}, noitemsep, topsep=0pt, parsep=2pt, partopsep=0pt]
     \item \small
     \begin{tabular}{@{} l @{\hspace{1.5ex}} l @{}}
-      {\textbf{\color{NavyBlue}Languages:}}    & \skillrating{Python}{4.0}\skillsep\skillrating{C/C++}{4.5}\skillsep\skillrating{SQL}{3.5}\skillsep\skillrating{Bash}{3.5}\skillsep\skillrating{TypeScript}{3.0} \\[3pt]
-      {\textbf{\color{NavyBlue}DataScience:}}  & \skillrating{PyTorch}{4.0}\skillsep\skillrating{Scikit-learn}{3.5}\skillsep\skillrating{NumPy}{4.5}\skillsep\skillrating{Pandas}{4.0}\skillsep\skillrating{OpenCV}{3.0} \\[3pt]
-      {\textbf{\color{NavyBlue}GenAI:}}        & \skillrating{HuggingFace}{3.5}\skillsep\skillrating{LangChain}{3.5}\skillsep\skillrating{LangGraph}{3.5}\skillsep\skillrating{Mesa}{3.0} \\[3pt]
-      {\textbf{\color{NavyBlue}DevOps:}}       & \skillrating{Docker}{4.0}\skillsep\skillrating{Linux}{4.0}\skillsep\skillrating{Git}{4.0}\skillsep\skillrating{GH Actions}{3.5}\skillsep\skillrating{Terraform}{2.5}\skillsep\skillrating{Kubernetes}{2.0} \\[3pt]
-      {\textbf{\color{NavyBlue}Backend:}}      & \skillrating{FastAPI}{3.5}\skillsep\skillrating{Pydantic}{3.5}\skillsep\skillrating{REST}{3.5}\skillsep\skillrating{gRPC}{3.0}\skillsep\skillrating{Node.js}{3.0}\skillsep\skillrating{pytest}{2.0} \\[3pt]
-      {\textbf{\color{NavyBlue}Pipelines:}}    & \skillrating{MLflow}{3.5}\skillsep\skillrating{Kafka}{2.0}\skillsep\skillrating{Airflow}{2.0}\skillsep\skillrating{Spark}{2.0}\skillsep\skillrating{dbt}{2.0} \\[3pt]
-      {\textbf{\color{NavyBlue}Desktop:}}      & \skillrating{Qt}{4.5}\skillsep\skillrating{MSBuild}{4.0}\skillsep\skillrating{STL}{3.5}\skillsep\skillrating{CMake}{3.5}\skillsep\skillrating{SonarQube}{4.0} \\
+      {\textbf{\color{accent}Languages:}}    & \skillrating{Python}{4.0}\skillsep\skillrating{C/C++}{4.5}\skillsep\skillrating{SQL}{3.5}\skillsep\skillrating{Bash}{3.5}\skillsep\skillrating{TypeScript}{3.0} \\[3pt]
+      {\textbf{\color{accent}DataScience:}}  & \skillrating{PyTorch}{4.0}\skillsep\skillrating{Scikit-learn}{3.5}\skillsep\skillrating{NumPy}{4.5}\skillsep\skillrating{Pandas}{4.0}\skillsep\skillrating{OpenCV}{3.0} \\[3pt]
+      {\textbf{\color{accent}GenAI:}}        & \skillrating{HuggingFace}{3.5}\skillsep\skillrating{LangChain}{3.5}\skillsep\skillrating{LangGraph}{3.5}\skillsep\skillrating{Mesa}{3.0} \\[3pt]
+      {\textbf{\color{accent}DevOps:}}       & \skillrating{Docker}{4.0}\skillsep\skillrating{Linux}{4.0}\skillsep\skillrating{Git}{4.0}\skillsep\skillrating{GH Actions}{3.5}\skillsep\skillrating{Terraform}{2.5}\skillsep\skillrating{Kubernetes}{2.0} \\[3pt]
+      {\textbf{\color{accent}Backend:}}      & \skillrating{FastAPI}{3.5}\skillsep\skillrating{Pydantic}{3.5}\skillsep\skillrating{REST}{3.5}\skillsep\skillrating{gRPC}{3.0}\skillsep\skillrating{Node.js}{3.0}\skillsep\skillrating{pytest}{2.0} \\[3pt]
+      {\textbf{\color{accent}Pipelines:}}    & \skillrating{MLflow}{3.5}\skillsep\skillrating{Kafka}{2.0}\skillsep\skillrating{Airflow}{2.0}\skillsep\skillrating{Spark}{2.0}\skillsep\skillrating{dbt}{2.0} \\[3pt]
+      {\textbf{\color{accent}Desktop:}}      & \skillrating{Qt}{4.5}\skillsep\skillrating{MSBuild}{4.0}\skillsep\skillrating{STL}{3.5}\skillsep\skillrating{CMake}{3.5}\skillsep\skillrating{SonarQube}{4.0} \\
     \end{tabular}
     \end{itemize}
 
