@@ -1,0 +1,36 @@
+% Header layout: centered.
+% Name and subtitle centered in the banner; the photo sits on the banner's lower edge,
+% with LinkedIn and GitHub on its left and email and phone on its right.
+% Uses \drawheaderbanner, \headerphoto and the header colours from resume.tex.
+\setlength{\headerheight}{4.3cm}
+
+\begin{tikzpicture}[remember picture,overlay]
+    \drawheaderbanner
+
+    % Name centered in the banner, slightly moved up
+    \node[anchor=north] at ([yshift=-1.0cm]current page.north) {
+        \color{headername}\textbf{{\huge BUTACU IONEL-CATALIN}}
+    };
+
+    % Subtitle clarifies target role for recruiters
+    \node[anchor=north] at ([yshift=-1.68cm]current page.north) {
+      \color{headersub}{\small Software Engineer | C++ | Machine Learning}
+    };
+
+    % Left wing: profiles, aligned with the photo midpoint
+    \node[anchor=east, align=right, font=\small] at ([xshift=-1.5cm, yshift=-3.52cm]current page.north) {
+      \textcolor{headericon}{\faLinkedinSquare}~\href{\linkedinLink}{\headerbold{linkedin.com/in/catalin-butacu}} \\[4pt]
+      \textcolor{headericon}{\faGithubSquare}~\href{\githubLink}{\headerbold{github.com/CatalinButacu}}
+    };
+
+    % Right wing: contact details, aligned with the photo midpoint
+    \node[anchor=west, align=left, font=\small] at ([xshift=1.5cm, yshift=-3.52cm]current page.north) {
+      \href{\emailLink}{\headerbold{butacu.catalin@yahoo.com}}~\textcolor{headericon}{\faEnvelopeSquare} \\[4pt]
+      \href{\phoneLink}{\headerbold{+40 753 320 964}}~\textcolor{headericon}{\faPhoneSquare}
+    };
+
+    % Photo on the banner's lower edge
+    \node[anchor=center] at ([yshift=-3.52cm]current page.north) {\headerphoto};
+\end{tikzpicture}
+
+\vspace{2.48cm} % Push the content down to clear the banner and photo

@@ -50,8 +50,30 @@
 % so the stops are 0%, 45%, 80% and 100% of 25bp. The last colour holds beyond 25bp.
 \pgfdeclareradialshading{headerglow}{\pgfpoint{0bp}{0bp}}{%
   color(0bp)=(headerstop0); color(11.25bp)=(headerstop1); color(20bp)=(headerstop2); color(25bp)=(headerstop3); color(50bp)=(headerstop3)}
-\newlength{\headerheight}
-\setlength{\headerheight}{4.3cm}
+\newlength{\headerheight}  % set by the header layout file in common/
+
+% Shared header parts. The layout files in common/ only decide where they go.
+% Banner: radial gradient centred at 35% across and 45% down. The ellipse reaches the farthest
+% edges (65% across, 55% down), so they show the darkest stop. Shading the ellipse's bounding box
+% (not the ellipse) paints the corners outside it with the last stop.
+\newcommand{\drawheaderbanner}{%
+  \begin{scope}
+    \clip (current page.north west) rectangle ([yshift=-\headerheight]current page.north east);
+    \shade[shading=headerglow]
+      ([xshift=0.35\paperwidth-0.65\paperwidth, yshift=-0.45\headerheight+0.55\headerheight]current page.north west)
+      rectangle
+      ([xshift=0.35\paperwidth+0.65\paperwidth, yshift=-0.45\headerheight-0.55\headerheight]current page.north west);
+  \end{scope}}
+% Photo: round crop with a white halo and a thin ring.
+\newcommand{\headerphoto}{%
+  \begin{tikzpicture}
+    \fill[white] (0,0) circle (1.25cm);
+    \begin{scope}
+      \clip (0,0) circle (1.15cm);
+      \node[anchor=center] at (0,0) {\includegraphics[width=2.55cm]{avatar-cb}};
+    \end{scope}
+    \draw[headericon, line width=0.7pt] (0,0) circle (1.25cm);
+  \end{tikzpicture}}
 
 % Contact Links
 \newcommand{\linkedinLink}{https://ro.linkedin.com/in/catalin-butacu}
@@ -148,55 +170,9 @@
 %%%%%%  CV STARTS HERE  %%%%%%
 \begin{document}
 %----------HEADING----------------------------------
-\begin{tikzpicture}[remember picture,overlay]
-    % Radial-gradient banner across the top, centred at 35% across and 45% down.
-    % The ellipse reaches the farthest edges (65% across, 55% down), so they show the darkest stop.
-    \begin{scope}
-        \clip (current page.north west) rectangle ([yshift=-\headerheight]current page.north east);
-        % Shading the ellipse's bounding box (not the ellipse) paints the corners outside it with the last stop.
-        \shade[shading=headerglow]
-            ([xshift=0.35\paperwidth-0.65\paperwidth, yshift=-0.45\headerheight+0.55\headerheight]current page.north west)
-            rectangle
-            ([xshift=0.35\paperwidth+0.65\paperwidth, yshift=-0.45\headerheight-0.55\headerheight]current page.north west);
-    \end{scope}
-
-    % Name centered in the banner, slightly moved up
-    \node[anchor=north] at ([yshift=-1.0cm]current page.north) {
-        \color{headername}\textbf{{\huge BUTACU IONEL-CATALIN}}
-    };
-
-    % Subtitle clarifies target role for recruiters
-    \node[anchor=north] at ([yshift=-1.68cm]current page.north) {
-      \color{headersub}{\small Software Engineer | C++ | Machine Learning}
-    };
-
-     % Left wing: Portfolio aligned with the photo midpoint
-     \node[anchor=east, align=right, font=\small] at ([xshift=-1.5cm, yshift=-3.52cm]current page.north) {
-       \textcolor{headericon}{\faLinkedinSquare}~\href{\linkedinLink}{\headerbold{linkedin.com/in/catalin-butacu}} \\[4pt]
-       \textcolor{headericon}{\faGithubSquare}~\href{\githubLink}{\headerbold{github.com/CatalinButacu}}
-    };
-
-     % Right wing: Contact info aligned with the photo midpoint
-     \node[anchor=west, align=left, font=\small] at ([xshift=1.5cm, yshift=-3.52cm]current page.north) {
-       \href{\emailLink}{\headerbold{butacu.catalin@yahoo.com}}~\textcolor{headericon}{\faEnvelopeSquare} \\[4pt]
-       \href{\phoneLink}{\headerbold{+40 753 320 964}}~\textcolor{headericon}{\faPhoneSquare}
-    };
-
-     % Profile picture moved slightly lower to clear the subtitle
-    \node[anchor=center] at ([yshift=-3.52cm]current page.north) {
-       \begin{tikzpicture}
-          % White halo
-          \fill[white] (0,0) circle (1.25cm);
-          \begin{scope}
-            \clip (0,0) circle (1.15cm);
-            \node[anchor=center] at (0,0) {\includegraphics[width=2.55cm]{avatar-cb}};
-          \end{scope}
-          \draw[headericon, line width=0.7pt] (0,0) circle (1.25cm);
-       \end{tikzpicture}
-    };
-\end{tikzpicture}
-
-\vspace{2.48cm} % Push the content down to clear the banner & picture
+% Header layout: change the file name to switch layouts (both files are in common/).
+\input{common/header-left}
+% \input{common/header-centered}
 %----------------------------------PROFESSIONAL SUMMARY----------------------------------
 \section{Summary}
 \hspace{0.15in}\begin{minipage}{0.97\textwidth}
