@@ -1,50 +1,66 @@
-@* Hero panel: the kinds of work I do, each with the projects that back it up. *@
-<figure class="stack-layers surface">
+@* Hero panel: the kinds of work I do, one slide each. js/showcase.js rotates the slides
+   and turns the dots into controls. Without the script, the first slide shows alone. *@
+<figure class="stack-layers surface showcase" data-interval="15000" aria-roledescription="carousel" aria-label="What I build">
     <figcaption>
-        <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div class="dots" role="tablist" aria-label="Choose a group of projects" hidden>
+            @for (var i = 0; i < Slides.Length; i++)
+            {
+                <button type="button" class="dot" role="tab" id="showcase-tab-@i" aria-controls="showcase-slide-@i"
+                        aria-selected="@(i == 0 ? "true" : "false")" tabindex="@(i == 0 ? 0 : -1)"
+                        aria-label="@Slides[i].Title"><span class="fill"></span></button>
+            }
+        </div>
         <span class="mono-label">What I build</span>
-        <span class="range" aria-hidden="true">model → desktop</span>
+        <button type="button" class="pause" aria-pressed="false" hidden>Pause</button>
+        <span class="range">01 / @Slides.Length.ToString("00")</span>
     </figcaption>
-    <ol>
-        @for (var i = 0; i < Layers.Length; i++)
+
+    <div class="slides">
+        @for (var i = 0; i < Slides.Length; i++)
         {
-            var layer = Layers[i];
-            <li>
-                <span class="step" aria-hidden="true">@((i + 1).ToString("00"))</span>
-                <div>
-                    <span class="label">@layer.Label</span>
-                    <ul class="chips" aria-label="Backed by">
-                        @foreach (var slug in layer.Proof)
-                        {
-                            var project = ProjectCatalog.Find(slug);
-                            <li>
-                                @if (project is not null)
-                                {
-                                    <a class="chip" href="projects/@(project.Slug)/">@project.Title</a>
-                                }
-                                else
-                                {
-                                    <span class="chip">@slug</span>
-                                }
-                            </li>
-                        }
-                    </ul>
-                </div>
-            </li>
+            var slide = Slides[i];
+            <section class="slide" role="tabpanel" id="showcase-slide-@i" aria-labelledby="showcase-tab-@i"
+                     aria-roledescription="slide" hidden="@(i != 0)">
+                <h2 class="slide-title">@slide.Title</h2>
+                <p class="slide-lead">@slide.Lead</p>
+                <ol class="slide-projects">
+                    @foreach (var project in slide.Slugs.Select(FindProject))
+                    {
+                        <li>
+                            <a href="projects/@(project.Slug)/">
+                                <span class="name">@project.Title</span>
+                                <span class="meta">@project.Kind · @project.Year</span>
+                            </a>
+                        </li>
+                    }
+                </ol>
+            </section>
         }
-    </ol>
+    </div>
 </figure>
+<script src="js/showcase.js" defer></script>
 
 @code {
-    private sealed record Layer(string Label, string[] Proof);
+    private sealed record Slide(string Title, string Lead, string[] Slugs);
 
-    // Proof entries are project slugs; anything else is shown as plain text.
-    private static readonly Layer[] Layers =
+    // Each project appears on one slide only.
+    private static readonly Slide[] Slides =
     [
-        new("Generative AI & LLM apps", ["med-assist", "text2motion"]),
-        new("Computer vision at the edge", ["hand-gesture"]),
-        new("ML & optimisation", ["brain-age", "metaheuristics"]),
-        new("ML for security", ["smart-firewall"]),
-        new("Desktop & enterprise C++/Qt", ["Gemini CAD Systems"]),
+        new("AI and machine learning",
+            "Models I designed and trained, and the applications built on them.",
+            ["text2motion", "med-assist"]),
+        new("AI system performance",
+            "Making AI systems cheaper and faster to run.",
+            ["agentos"]),
+        new("University projects",
+            "Team and course projects from the Technical University of Iași.",
+            ["hand-gesture", "smart-firewall", "metaheuristics"]),
+        new("Contests",
+            "Ranked results in data science competitions.",
+            ["brain-age"]),
     ];
+
+    // A wrong slug is a mistake in this file, so the build stops instead of showing a broken link.
+    private static Project FindProject(string slug) =>
+        ProjectCatalog.Find(slug) ?? throw new InvalidOperationException($"Showcase slide names unknown project '{slug}'.");
 }
