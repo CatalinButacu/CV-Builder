@@ -1,10 +1,12 @@
+% Tagged PDF: the file stores its reading order and structure, so every viewer, screen reader
+% and ATS parser reads the CV in the visual order. Needs the tagpdf, pdfmanagement and latex-lab packages.
+\DocumentMetadata{tagging=on, lang=en}
 % Packages
 \documentclass[a4paper,11pt]{article}
 \usepackage[T1]{fontenc}   % vector fonts; fixes \textbf rendering in PDF viewers
 \usepackage{lmodern}       % Latin Modern — T1-compatible vector replacement for Computer Modern
 \usepackage{latexsym}
 \usepackage[empty]{fullpage}
-\usepackage{titlesec}
 \usepackage{marvosym}
 \usepackage[usenames,dvipsnames]{xcolor}  % replaces color; xcolor is superset and TikZ-compatible
 \usepackage{graphicx}      % profile photo
@@ -15,7 +17,7 @@
 \usepackage{enumitem}
 \usepackage{fontawesome}
 \usepackage{xstring}       % needed for string matching in maprating
-\usepackage[colorlinks=true, linkcolor=black, urlcolor=black, citecolor=black, pdfnewwindow=true]{hyperref}
+\usepackage[colorlinks=true, linkcolor=black, urlcolor=black, citecolor=black]{hyperref}
 \usepackage{fancyhdr}
 \usepackage{ragged2e}
 \setlength{\footskip}{1cm}
@@ -107,10 +109,25 @@
 \raggedbottom
 \justifying
 \setlength{\tabcolsep}{0in}
-% Sections formatting
-\titleformat{\section}{
-  \vspace{-10pt}\scshape\raggedright\large\color{accent}
-}{}{0em}{}[\color{accent}\titlerule \vspace{-6pt}]
+% Section headings: small-caps purple title with a full-width rule under it.
+% A command of our own, not titlesec: PDF tagging replaces \section, and titlesec's styling
+% is then lost. The rule is a vertical \hrule, not a line of text, so tagging leaves it alone.
+% The gaps are measured to match the previous titlesec layout.
+\newlength{\cvsectionbefore}\setlength{\cvsectionbefore}{-10pt}  % pulls the title up
+\newlength{\cvsectionrulegap}\setlength{\cvsectionrulegap}{4.2pt}     % title to rule
+\newlength{\cvsectionafter}\setlength{\cvsectionafter}{5.5pt}         % rule to the first line below
+\makeatletter
+\newcommand{\cvsection}[1]{%
+  \par\addvspace{3.5ex plus 1ex minus .2ex}%
+  \vspace{\cvsectionbefore}%
+  {\scshape\raggedright\large\color{accent}#1\par}%
+  \nobreak\vspace{\cvsectionrulegap}%
+  \nobreak{\color{accent}\hrule height .4pt}%
+  \nobreak\vspace{\cvsectionafter}%
+  % "After heading" mode, as with \section and titlesec: no page break here, and a list that
+  % starts the section does not add its own top space.
+  \@afterheading}
+\makeatother
 %-----------------------------------------------------------------
 % Custom commands
 \newcommand{\resumeItem}[1]{\item\small{#1\vspace{0pt}}}
@@ -183,15 +200,15 @@
 \input{common/header-left}
 % \input{common/header-centered}
 %----------------------------------PROFESSIONAL SUMMARY----------------------------------
-\section{Summary}
+\cvsection{Summary}
 \hspace{0.15in}\begin{minipage}{0.97\textwidth}
 \begin{justify}
 \small{Software engineer with 4 years of professional C++ and Qt experience on desktop and enterprise products. Completing an MSc in Artificial Intelligence. Hands-on inference work includes running models on the CPU and NPU of an NXP i.MX board. Interested in roles that build and optimise the software that runs AI models.}
 \end{justify}
 \end{minipage}
 %----------------------------------EXPERIENCE----------------------------------
-\vspace{4pt}
-\section{Professional Experience}
+\vspace{1pt}
+\cvsection{Professional Experience}
 \resumeSubHeadingListStart
 
   \resumeSubheading{Gemini CAD Systems}{Iasi, RO}{Software Engineer}{June 2023 -- Present}
@@ -220,7 +237,7 @@
 
 \resumeSubHeadingListEnd
 %----------------------------------EDUCATION----------------------------------
-\section{Education}
+\cvsection{Education}
 \resumeSubHeadingListStart
   \resumeSubheading{Technical University of Iasi}{Iasi, RO}{Master of Science in Artificial Intelligence}{October 2024 - January 2027 (expected)}
     {\par\footnotesize 
@@ -234,17 +251,17 @@
     }
 \resumeSubHeadingListEnd
 %----------------------------------Awards----------------------------------
-\section{Certifications}
+\cvsection{Certifications}
 \begin{itemize}[leftmargin=0.15in, label={$\circ$}, itemsep=2pt, topsep=0pt, parsep=0pt]
-  \small\item {\href[pdfnewwindow=true]{\oracleDataScienceLink}{Oracle Cloud Infrastructure 2025 Data Science Professional (1Z0-1110-25)\ \faExternalLink}}
-  \small\item {\href[pdfnewwindow=true]{\oracleGenAILink}{Oracle Cloud Infrastructure 2025 Generative AI Professional (1Z0-1127-25)\ \faExternalLink}}
-  \small\item {\href[pdfnewwindow=true]{\oracleVectorSearchLink}{Oracle Cloud Infrastructure 2025 AI Vector Search Professional (1Z0-184-25)\ \faExternalLink}}
-  % \small\item {\href[pdfnewwindow=true]{\oracleAIFoundationsLink}{Oracle Cloud Infrastructure 2025 AI Foundations Associate (1Z0-1122-25)\ \faExternalLink}}
-  \small\item {\href[pdfnewwindow=true]{\oracleAnalyticsCloudLink}{Oracle Analytics Cloud 2025 Certified Professional (1Z0-1041-25)\ \faExternalLink}}
+  \small\item {\href{\oracleDataScienceLink}{Oracle Cloud Infrastructure 2025 Data Science Professional (1Z0-1110-25)\ \faExternalLink}}
+  \small\item {\href{\oracleGenAILink}{Oracle Cloud Infrastructure 2025 Generative AI Professional (1Z0-1127-25)\ \faExternalLink}}
+  \small\item {\href{\oracleVectorSearchLink}{Oracle Cloud Infrastructure 2025 AI Vector Search Professional (1Z0-184-25)\ \faExternalLink}}
+  % \small\item {\href{\oracleAIFoundationsLink}{Oracle Cloud Infrastructure 2025 AI Foundations Associate (1Z0-1122-25)\ \faExternalLink}}
+  \small\item {\href{\oracleAnalyticsCloudLink}{Oracle Analytics Cloud 2025 Certified Professional (1Z0-1041-25)\ \faExternalLink}}
 \end{itemize}
 %----------------------------------COMPETENCIES----------------------------------
 \vspace{2pt}
-\section{Competencies}
+\cvsection{Competencies}
 \begin{itemize}[leftmargin=0.1in, label={}, noitemsep, topsep=0pt, parsep=0pt, partopsep=0pt]
     \item \small
     \begin{tabular}{@{} p{0.45\textwidth} @{\hspace{0.03\textwidth}} p{0.45\textwidth} @{}}
@@ -257,7 +274,7 @@
     \end{tabular}
 \end{itemize}
 %----------------------------------SKILLS----------------------------------
-\section{Skills\textsuperscript{1}}
+\cvsection{Skills\textsuperscript{1}}
 \begin{itemize}[leftmargin=0.15in, label={}, noitemsep, topsep=0pt, parsep=2pt, partopsep=0pt]
     \item \small
     \begin{tabular}{@{} l @{\hspace{1.5ex}} l @{}}
@@ -278,36 +295,36 @@
     }
 
 %----------------------------------PROJECTS----------------------------------
-\section{Projects}
+\cvsection{Projects}
 \begin{itemize}[leftmargin=0.15in, label={}, itemsep=5pt, topsep=0pt, parsep=0pt]
 
     \small\item
-    \textbf{Real-Time Generative Motion Modeling on SMPL-X \textit{(MSc Dissertation, in progress)}} \href[pdfnewwindow=true]{\projGenai}{\faExternalLink} \hfill \textbf{2026} \\
+    \textbf{Real-Time Generative Motion Modeling on SMPL-X \textit{(MSc Dissertation, in progress)}} \href{\projGenai}{\faExternalLink} \hfill \textbf{2026} \\
     \footnotesize{Real-time generative human motion modeling pipeline on SMPL-X with two core contributions: a Residual-FSQ tokenizer outperforming MoMask and a token-autoregressive S6/Mamba generator for bounded-memory streaming. Built as a modular Python training and inference stack with differentiable soft-decode losses, GloVe text encoding, and live SMPL-X visualization.}
     
     \small\item
-    \textbf{IDS/IPS Smart Firewall} \href[pdfnewwindow=true]{\projIcs}{\faExternalLink} \hfill \textbf{2026} \\
+    \textbf{IDS/IPS Smart Firewall} \href{\projIcs}{\faExternalLink} \hfill \textbf{2026} \\
     \footnotesize{University team project. I built a DBSCAN clustering module that analyzes runtime payloads to auto-generate Snort rules, reducing ML inference load, and worked on system architecture and Snort rule configuration. The team system adds a CNN threat classifier and an RL adversarial agent. Deployed on Ubuntu Server / Kali Linux.}
 
     \small\item
-    \textbf{Hand Gesture Recognition on NXP i.MX} \href[pdfnewwindow=true]{\projBenexus}{\faExternalLink} \hfill \textbf{2025} \\
+    \textbf{Hand Gesture Recognition on NXP i.MX} \href{\projBenexus}{\faExternalLink} \hfill \textbf{2025} \\
     \footnotesize{University team project. I set up the NXP i.MX board and ran YOLOv5n live on both the CPU and the NPU. The team then trained the gesture model on a subset of the HaGRID dataset, with TFLite INT8 quantisation, CLAHE preprocessing and temporal smoothing to reduce false positives.}
 
     \small\item
-    \textbf{Med Assist --- Romanian Pharmacy AI Assistant} \href[pdfnewwindow=true]{\projMed}{\faExternalLink} \hfill \textbf{2025--2026} \\
+    \textbf{Med Assist --- Romanian Pharmacy AI Assistant} \href{\projMed}{\faExternalLink} \hfill \textbf{2025--2026} \\
     \footnotesize{Full-stack RAG chatbot over the Romanian official ANMDM drug registry (7{,}555 entries). React + TypeScript frontend; \textbf{async} FastAPI + Pydantic service over Postgres. Hybrid retrieval --- FAISS dense embeddings, BM25 sparse search, cross-encoder reranker --- feeds Google Gemini. Designed prompt templates, evaluation checks and a tool-routing safety layer to ground recommendations in verified data. Auth0 JWT, Docker, Terraform-managed cloud, pytest with mocked LLM/DB layers.}
 
     \small\item
-    \textbf{Metaheuristic Framework} \href[pdfnewwindow=true]{\projOcs}{\faExternalLink} \hfill \textbf{2025} \\
+    \textbf{Metaheuristic Framework} \href{\projOcs}{\faExternalLink} \hfill \textbf{2025} \\
     \footnotesize{Python library implementing Canonical GA, Real-Valued GA, Differential Evolution, and Random Search. Each solver is benchmarked on standard mathematical test functions with automated CSV reporting and convergence visualisation.}
 
     \small\item
-    \textbf{fMRI Brain-Age Prediction} \href[pdfnewwindow=true]{\projWids}{\faExternalLink} \hfill \textbf{2025} \\
+    \textbf{fMRI Brain-Age Prediction} \href{\projWids}{\faExternalLink} \hfill \textbf{2025} \\
     \footnotesize{Competition ML pipeline predicting biological brain age from $\sim$20k fMRI neuroimaging connectivity features. Gender-stratified ElasticNet model with spectral feature selection; ranked 8th nationally at the WiDS Datathon 2025 University Edition.}
 
 \end{itemize}
 %----------------------------------VOLUNTEER EXPERIENCE----------------------------------
-\section{Volunteer Experience}
+\cvsection{Volunteer Experience}
 \resumeSubHeadingListStart
 
     \resumeSubheading{LOCAL BEST Group Iasi}{Iasi, RO}{IT Department Coordinator}{Sep 2023 -- Aug 2024}

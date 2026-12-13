@@ -87,7 +87,11 @@ RUN ok=no; \
         cm-super \
         lm \
         pgf \
-        xstring; then \
+        xstring \
+        accsupp \
+        tagpdf \
+        pdfmanagement \
+        latex-lab; then \
             ok=yes; \
             break; \
         fi; \
