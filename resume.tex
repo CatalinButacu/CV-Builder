@@ -35,17 +35,18 @@
 \newcommand{\lightbold}[1]{\textbf{\textcolor{boldcolor}{#1}}}
 
 % Header banner: light lavender in the centre, stronger purple towards the edges.
-% (CSS: radial-gradient(ellipse at 50% 45%, #F6F2F9 0%, #E7DDEF 30%, #B9A0CC 55%, #7E5A9B 75%, #5D3F6A 100%)).
+% All stops share the hue of the profile photo background (about 285-290 degrees, measured from avatar-cb.png).
+% (CSS: radial-gradient(ellipse at 50% 45%, #F5F1F6 0%, #E6DDE9 30%, #BFAEC5 55%, #85708C 75%, #514454 100%)).
 % The banner edges sit at about 70% of the ellipse, so the strong purple must start before that.
-\definecolor{headerstop0}{HTML}{F6F2F9}
-\definecolor{headerstop1}{HTML}{E7DDEF}
-\definecolor{headerstop2}{HTML}{B9A0CC}
-\definecolor{headerstop3}{HTML}{7E5A9B}
-\definecolor{headerstop4}{HTML}{5D3F6A}
+\definecolor{headerstop0}{HTML}{F5F1F6}
+\definecolor{headerstop1}{HTML}{E6DDE9}
+\definecolor{headerstop2}{HTML}{BFAEC5}
+\definecolor{headerstop3}{HTML}{85708C}
+\definecolor{headerstop4}{HTML}{514454}  % the photo background's mid tone
 \definecolor{headername}{HTML}{352D3D}  % name: the photo's dark purple
 \definecolor{headertext}{HTML}{352D3D}  % contact text
 \definecolor{headersub}{HTML}{514454}   % subtitle: the photo's mid purple
-\definecolor{headericon}{HTML}{6B3FA0}  % contact icons and photo ring
+\definecolor{headericon}{HTML}{6A4E73}  % contact icons and photo ring: the photo background hue
 \newcommand{\headerbold}[1]{\textbf{\textcolor{headertext}{#1}}}
 % Radial shading: 50bp is the ellipse edge, so the stops are 0%, 30%, 55%, 75% and 100% of 50bp.
 \pgfdeclareradialshading{headerglow}{\pgfpoint{0bp}{0bp}}{%
