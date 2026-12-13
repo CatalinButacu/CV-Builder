@@ -8,6 +8,7 @@
 \usepackage{marvosym}
 \usepackage[usenames,dvipsnames]{xcolor}  % replaces color; xcolor is superset and TikZ-compatible
 \usepackage{graphicx}      % profile photo
+\usepackage{accsupp}       % ActualText: hides decorative icons from copy and ATS text extraction
 \usepackage{tikz}          % circular clip for bubble image
 \usetikzlibrary{calc}
 \usepackage{verbatim}
@@ -47,6 +48,9 @@
 \definecolor{headericon}{HTML}{BCA6C3}  % contact icons and photo ring: light tint of the photo hue
 \definecolor{headerbackdrop}{HTML}{BBAEBF}  % behind the card layout: mid tint of the gradient's centre colour
 \newcommand{\headerbold}[1]{\textbf{\textcolor{headertext}{#1}}}
+% Contact icon, hidden from copy and text extraction: an empty ActualText replaces the glyph,
+% so ATS parsers and copy-paste see only the contact text, not a stray symbol.
+\newcommand{\headericonmark}[1]{\BeginAccSupp{method=escape,ActualText={}}\textcolor{headericon}{#1}\EndAccSupp{}}
 % Radial shading: TikZ stretches the shading so that its 25bp radius fills the shaded shape,
 % so the stops are 0%, 45%, 80% and 100% of 25bp. The last colour holds beyond 25bp.
 \pgfdeclareradialshading{headerglow}{\pgfpoint{0bp}{0bp}}{%
