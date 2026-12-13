@@ -1,0 +1,44 @@
+% Header layout: floating card.
+% The gradient fills a rounded card with white space around it, not a full-width block.
+% A soft shadow lifts the card off the page, and the photo overlaps the card's left edge.
+% Uses \drawheadershading, \headerphoto and the header colours from resume.tex.
+\setlength{\headerheight}{3.5cm}  % the card's lower edge, measured from the top of the page
+
+\begin{tikzpicture}[remember picture,overlay]
+    % Card corners: 2.4cm from the left page edge, 0.6cm from the top; the right edge
+    % lines up with the body text margin (1.57cm from the right page edge)
+    \coordinate (cardNW) at ([xshift=2.4cm, yshift=-0.6cm]current page.north west);
+    \coordinate (cardSE) at ([xshift=-1.57cm, yshift=-\headerheight]current page.north east);
+
+    % Soft shadow: the card shape, shifted down and faded
+    \fill[black, opacity=0.06, rounded corners=14pt] ([xshift=2pt, yshift=-4pt]cardNW) rectangle ([xshift=2pt, yshift=-4pt]cardSE);
+    \fill[black, opacity=0.06, rounded corners=14pt] ([yshift=-2pt]cardNW) rectangle ([yshift=-2pt]cardSE);
+
+    % The card: the photo gradient inside a rounded rectangle
+    \begin{scope}
+        \clip[rounded corners=14pt] (cardNW) rectangle (cardSE);
+        \drawheadershading
+    \end{scope}
+
+    % Photo overlapping the card's left edge, at the card's vertical middle
+    \node[anchor=center] at ([xshift=2.6cm, yshift=-2.05cm]current page.north west) {\headerphoto};
+
+    % Name, subtitle and contacts, left-aligned inside the card
+    \node[anchor=north west, inner sep=0pt] at ([xshift=4.4cm, yshift=-1.0cm]current page.north west) {
+        \color{headername}\textbf{{\LARGE BUTACU IONEL-CATALIN}}
+    };
+    \node[anchor=north west, inner sep=0pt] at ([xshift=4.42cm, yshift=-1.72cm]current page.north west) {
+        \color{headersub}{\small Software Engineer | C++ | Machine Learning}
+    };
+    % Contacts: email and phone in the first column, profiles in the second
+    \node[anchor=north west, inner sep=0pt, font=\footnotesize] at ([xshift=4.42cm, yshift=-2.3cm]current page.north west) {
+        \begin{tabular}{@{}l@{\hspace{1.2cm}}l@{}}
+            \textcolor{headericon}{\faEnvelopeSquare}~\href{\emailLink}{\headerbold{butacu.catalin@yahoo.com}} &
+            \textcolor{headericon}{\faLinkedinSquare}~\href{\linkedinLink}{\headerbold{linkedin.com/in/catalin-butacu}} \\[2pt]
+            \textcolor{headericon}{\faPhoneSquare}~\href{\phoneLink}{\headerbold{+40 753 320 964}} &
+            \textcolor{headericon}{\faGithubSquare}~\href{\githubLink}{\headerbold{github.com/CatalinButacu}}
+        \end{tabular}
+    };
+\end{tikzpicture}
+
+\vspace{1.8cm} % Push the content down to clear the card and its shadow

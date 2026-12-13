@@ -56,13 +56,16 @@
 % Banner: radial gradient centred at 35% across and 45% down. The ellipse reaches the farthest
 % edges (65% across, 55% down), so they show the darkest stop. Shading the ellipse's bounding box
 % (not the ellipse) paints the corners outside it with the last stop.
+\newcommand{\drawheadershading}{%
+  \shade[shading=headerglow]
+    ([xshift=0.35\paperwidth-0.65\paperwidth, yshift=-0.45\headerheight+0.55\headerheight]current page.north west)
+    rectangle
+    ([xshift=0.35\paperwidth+0.65\paperwidth, yshift=-0.45\headerheight-0.55\headerheight]current page.north west);}
+% Full-width banner: the gradient clipped to the top \headerheight of the page.
 \newcommand{\drawheaderbanner}{%
   \begin{scope}
     \clip (current page.north west) rectangle ([yshift=-\headerheight]current page.north east);
-    \shade[shading=headerglow]
-      ([xshift=0.35\paperwidth-0.65\paperwidth, yshift=-0.45\headerheight+0.55\headerheight]current page.north west)
-      rectangle
-      ([xshift=0.35\paperwidth+0.65\paperwidth, yshift=-0.45\headerheight-0.55\headerheight]current page.north west);
+    \drawheadershading
   \end{scope}}
 % Photo: round crop with a white halo and a thin ring.
 \newcommand{\headerphoto}{%
@@ -170,8 +173,9 @@
 %%%%%%  CV STARTS HERE  %%%%%%
 \begin{document}
 %----------HEADING----------------------------------
-% Header layout: change the file name to switch layouts (both files are in common/).
-\input{common/header-left}
+% Header layout: change the file name to switch layouts (all layouts are in common/).
+\input{common/header-card}
+% \input{common/header-left}
 % \input{common/header-centered}
 %----------------------------------PROFESSIONAL SUMMARY----------------------------------
 \section{Summary}
