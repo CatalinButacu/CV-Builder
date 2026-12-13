@@ -34,23 +34,22 @@
 \definecolor{accent}{HTML}{6B3FA0}      % strong purple for headings, rules, icons and stars
 \newcommand{\lightbold}[1]{\textbf{\textcolor{boldcolor}{#1}}}
 
-% Header banner: light lavender in the centre, stronger purple towards the edges.
-% All stops share the hue of the profile photo background (about 285-290 degrees, measured from avatar-cb.png).
-% (CSS: radial-gradient(ellipse at 50% 45%, #F5F1F6 0%, #E6DDE9 30%, #BFAEC5 55%, #85708C 75%, #514454 100%)).
-% The banner edges sit at about 70% of the ellipse, so the strong purple must start before that.
-\definecolor{headerstop0}{HTML}{F5F1F6}
-\definecolor{headerstop1}{HTML}{E6DDE9}
-\definecolor{headerstop2}{HTML}{BFAEC5}
-\definecolor{headerstop3}{HTML}{85708C}
-\definecolor{headerstop4}{HTML}{514454}  % the photo background's mid tone
-\definecolor{headername}{HTML}{352D3D}  % name: the photo's dark purple
-\definecolor{headertext}{HTML}{352D3D}  % contact text
-\definecolor{headersub}{HTML}{514454}   % subtitle: the photo's mid purple
-\definecolor{headericon}{HTML}{6A4E73}  % contact icons and photo ring: the photo background hue
+% Header banner: the profile photo's background gradient, original codes.
+% CSS: radial-gradient(ellipse at 35% 45%, #514454 0%, #352D3D 45%, #15131D 80%, #0D0C12 100%)
+% Sized to the farthest banner edges (not the farthest corner), so the full range shows on the banner.
+\definecolor{headerstop0}{HTML}{514454}
+\definecolor{headerstop1}{HTML}{352D3D}
+\definecolor{headerstop2}{HTML}{15131D}
+\definecolor{headerstop3}{HTML}{0D0C12}
+\definecolor{headername}{HTML}{FFFFFF}  % name on the dark banner
+\definecolor{headertext}{HTML}{EDE7EF}  % contact text on the dark banner
+\definecolor{headersub}{HTML}{CDBFD1}   % subtitle on the dark banner
+\definecolor{headericon}{HTML}{BCA6C3}  % contact icons and photo ring: light tint of the photo hue
 \newcommand{\headerbold}[1]{\textbf{\textcolor{headertext}{#1}}}
-% Radial shading: 50bp is the ellipse edge, so the stops are 0%, 30%, 55%, 75% and 100% of 50bp.
+% Radial shading: TikZ stretches the shading so that its 25bp radius fills the shaded shape,
+% so the stops are 0%, 45%, 80% and 100% of 25bp. The last colour holds beyond 25bp.
 \pgfdeclareradialshading{headerglow}{\pgfpoint{0bp}{0bp}}{%
-  color(0bp)=(headerstop0); color(15bp)=(headerstop1); color(27.5bp)=(headerstop2); color(37.5bp)=(headerstop3); color(50bp)=(headerstop4)}
+  color(0bp)=(headerstop0); color(11.25bp)=(headerstop1); color(20bp)=(headerstop2); color(25bp)=(headerstop3); color(50bp)=(headerstop3)}
 \newlength{\headerheight}
 \setlength{\headerheight}{4.3cm}
 
@@ -150,13 +149,15 @@
 \begin{document}
 %----------HEADING----------------------------------
 \begin{tikzpicture}[remember picture,overlay]
-    % Radial-gradient banner across the top. CSS "ellipse at 50% 45%" uses the farthest-corner
-    % size: the ellipse radii are sqrt(2) times the distance to the farthest edges (50% across, 55% down).
+    % Radial-gradient banner across the top, centred at 35% across and 45% down.
+    % The ellipse reaches the farthest edges (65% across, 55% down), so they show the darkest stop.
     \begin{scope}
         \clip (current page.north west) rectangle ([yshift=-\headerheight]current page.north east);
+        % Shading the ellipse's bounding box (not the ellipse) paints the corners outside it with the last stop.
         \shade[shading=headerglow]
-            ([xshift=0.5\paperwidth, yshift=-0.45\headerheight]current page.north west)
-            ellipse [x radius=0.7071\paperwidth, y radius=0.7778\headerheight];
+            ([xshift=0.35\paperwidth-0.65\paperwidth, yshift=-0.45\headerheight+0.55\headerheight]current page.north west)
+            rectangle
+            ([xshift=0.35\paperwidth+0.65\paperwidth, yshift=-0.45\headerheight-0.55\headerheight]current page.north west);
     \end{scope}
 
     % Name centered in the banner, slightly moved up
