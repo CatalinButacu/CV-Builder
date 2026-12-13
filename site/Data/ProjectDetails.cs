@@ -55,6 +55,27 @@ public static class ProjectDetails
                     "CLAHE contrast preprocessing and temporal smoothing across frames to reduce false positives.",
                 ]),
             ]),
+        ["agentos"] = new(
+            "A solo learning project, built while preparing for the Microsoft Agentic AI Business Solutions Architect certification. Agents check requirements against source documents, and every finding stays traceable.",
+            [
+                new("How it works",
+                [
+                    "A LangGraph pipeline: planner, retriever, verifier and an independent judge agent.",
+                    "Every finding cites the exact source spans. Findings below a groundedness threshold go to a human.",
+                    "Graph-based retrieval: lexical and semantic seeds, then each seed's parent section, under a token budget.",
+                    "Spans encrypted at rest, with role- and tenant-based access checks on every read.",
+                ]),
+                new("Measured",
+                [
+                    "On the sample documents, graph-based retrieval used 55% fewer evidence tokens than full-context input (189 against 418), with the same verdicts.",
+                ]),
+                new("Delivery",
+                [
+                    "FastAPI service with API-key authentication.",
+                    "Docker image. 67 unit tests run in CI on every push.",
+                    "Runs fully offline and deterministic.",
+                ]),
+            ]),
         ["med-assist"] = new(
             "A full-stack RAG chatbot over the Romanian official ANMDM drug registry, covering 7,555 entries.",
             [
