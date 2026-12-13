@@ -31,9 +31,24 @@
 \addtolength{\textheight}{1in}
 \urlstyle{rm}
 \definecolor{boldcolor}{gray}{0.25}
-\definecolor{accent}{HTML}{5D3F6A}      % purple: the profile photo background hue, with more colour
-\definecolor{accentdark}{HTML}{3E2A4A}  % darker shade of the same purple, for the name
+\definecolor{accent}{HTML}{6B3FA0}      % strong purple for headings, rules, icons and stars
 \newcommand{\lightbold}[1]{\textbf{\textcolor{boldcolor}{#1}}}
+
+% Header banner: the profile photo's background gradient
+% (CSS: radial-gradient(ellipse at 35% 45%, #514454 0%, #352D3D 45%, #15131D 80%, #0D0C12 100%)).
+\definecolor{headerstop0}{HTML}{514454}
+\definecolor{headerstop1}{HTML}{352D3D}
+\definecolor{headerstop2}{HTML}{15131D}
+\definecolor{headerstop3}{HTML}{0D0C12}
+\definecolor{headertext}{HTML}{EDE7F2}  % contact text on the dark banner
+\definecolor{headersub}{HTML}{CFC3DA}   % subtitle on the dark banner
+\definecolor{headericon}{HTML}{B89BD0}  % contact icons on the dark banner
+\newcommand{\headerbold}[1]{\textbf{\textcolor{headertext}{#1}}}
+% Radial shading: 50bp is the ellipse edge, so the stops are 0%, 45%, 80% and 100% of 50bp.
+\pgfdeclareradialshading{headerglow}{\pgfpoint{0bp}{0bp}}{%
+  color(0bp)=(headerstop0); color(22.5bp)=(headerstop1); color(40bp)=(headerstop2); color(50bp)=(headerstop3)}
+\newlength{\headerheight}
+\setlength{\headerheight}{4.3cm}
 
 % Contact Links
 \newcommand{\linkedinLink}{https://ro.linkedin.com/in/catalin-butacu}
@@ -131,29 +146,35 @@
 \begin{document}
 %----------HEADING----------------------------------
 \begin{tikzpicture}[remember picture,overlay]
-    % Light blue banner across the top
-    \fill[accent!12] (current page.north west) rectangle ([yshift=-3.5cm]current page.north east);
-    
+    % Dark radial-gradient banner across the top. CSS "ellipse at 35% 45%" uses the farthest-corner
+    % size: the ellipse radii are sqrt(2) times the distance to the farthest edges (65% across, 55% down).
+    \begin{scope}
+        \clip (current page.north west) rectangle ([yshift=-\headerheight]current page.north east);
+        \shade[shading=headerglow]
+            ([xshift=0.35\paperwidth, yshift=-0.45\headerheight]current page.north west)
+            ellipse [x radius=0.9192\paperwidth, y radius=0.7778\headerheight];
+    \end{scope}
+
     % Name centered in the banner, slightly moved up
     \node[anchor=north] at ([yshift=-1.0cm]current page.north) {
-        \color{accentdark}\textbf{{\huge BUTACU IONEL-CATALIN}}
+        \color{white}\textbf{{\huge BUTACU IONEL-CATALIN}}
     };
 
     % Subtitle clarifies target role for recruiters
     \node[anchor=north] at ([yshift=-1.68cm]current page.north) {
-      \color{accent!85}{\small Software Engineer | C++ | Machine Learning}
+      \color{headersub}{\small Software Engineer | C++ | Machine Learning}
     };
-    
+
      % Left wing: Portfolio aligned with the photo midpoint
      \node[anchor=east, align=right, font=\small] at ([xshift=-1.5cm, yshift=-3.52cm]current page.north) {
-       \textcolor{accent}{\faLinkedinSquare}~\href{\linkedinLink}{\lightbold{linkedin.com/in/catalin-butacu}} \\[4pt]
-       \textcolor{accent}{\faGithubSquare}~\href{\githubLink}{\lightbold{github.com/CatalinButacu}}
+       \textcolor{headericon}{\faLinkedinSquare}~\href{\linkedinLink}{\headerbold{linkedin.com/in/catalin-butacu}} \\[4pt]
+       \textcolor{headericon}{\faGithubSquare}~\href{\githubLink}{\headerbold{github.com/CatalinButacu}}
     };
-    
+
      % Right wing: Contact info aligned with the photo midpoint
      \node[anchor=west, align=left, font=\small] at ([xshift=1.5cm, yshift=-3.52cm]current page.north) {
-       \href{\emailLink}{\lightbold{butacu.catalin@yahoo.com}}~\textcolor{accent}{\faEnvelopeSquare} \\[4pt]
-       \href{\phoneLink}{\lightbold{+40 753 320 964}}~\textcolor{accent}{\faPhoneSquare}
+       \href{\emailLink}{\headerbold{butacu.catalin@yahoo.com}}~\textcolor{headericon}{\faEnvelopeSquare} \\[4pt]
+       \href{\phoneLink}{\headerbold{+40 753 320 964}}~\textcolor{headericon}{\faPhoneSquare}
     };
 
      % Profile picture moved slightly lower to clear the subtitle
@@ -165,7 +186,7 @@
             \clip (0,0) circle (1.15cm);
             \node[anchor=center] at (0,0) {\includegraphics[width=2.55cm]{avatar-cb}};
           \end{scope}
-          \draw[accent!40, line width=0.7pt] (0,0) circle (1.25cm);
+          \draw[headericon, line width=0.7pt] (0,0) circle (1.25cm);
        \end{tikzpicture}
     };
 \end{tikzpicture}
