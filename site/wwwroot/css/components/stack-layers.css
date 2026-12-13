@@ -1,109 +1,188 @@
-/* Hero panel */
+/* Hero panel: "What I build" carousel (js/showcase.js) */
 /* Its inner spacing follows the window's height, so the panel is never taller than the first screen. */
 .stack-layers {
-    margin: 0;
-    padding: clamp(1rem, 2.4vh, 1.5rem);
-    border-radius: var(--radius-card);
-    box-shadow: var(--shadow-elev-2);
+  margin: 0;
+  padding: clamp(1rem, 2.4vh, 1.5rem);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-elev-2);
 }
 
 .stack-layers figcaption {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-bottom: clamp(0.5rem, 1.6vh, 1.25rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  white-space: nowrap;
+  margin-bottom: clamp(0.75rem, 1.8vh, 1.25rem);
 }
 
-.stack-layers .lights {
-    display: flex;
-    gap: 0.375rem;
+/* Dots: each one is a tab. The active one grows into a bar that fills over the slide's 15 seconds. */
+.showcase .dots {
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
 }
 
-.stack-layers .lights i {
-    width: 0.625rem;
-    height: 0.625rem;
-    border-radius: 50%;
-    background: var(--line-strong);
+.showcase .dots[hidden] {
+  display: none;
 }
 
-.stack-layers .lights i:last-child {
-    background: var(--accent);
+.showcase .dot {
+  display: grid;
+  place-items: center;
+  height: 1.5rem;
+  padding: 0 0.25rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  cursor: pointer;
+}
+
+.showcase .dot .fill {
+  display: block;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: var(--radius-pill);
+  background: var(--line-strong);
+  transition:
+    width 0.4s var(--ease-out-expo),
+    background-color 0.2s;
+}
+
+.showcase .dot:hover .fill {
+  background: var(--fg-subtle);
+}
+
+.showcase .dot[aria-selected="true"] .fill {
+  width: 1.75rem;
+  background: linear-gradient(
+    90deg,
+    var(--accent) calc(var(--showcase-progress, 0) * 100%),
+    var(--accent-soft) 0
+  );
+}
+
+/* Paused or still: the active bar is solid, so it never looks stuck half way. */
+.showcase:not(.is-running) .dot[aria-selected="true"] .fill {
+  background: var(--accent);
+}
+
+.showcase .dot:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.showcase .pause {
+  margin-left: auto;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--fg-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.showcase .pause:hover {
+  border-color: var(--accent);
+  color: var(--fg);
+}
+
+.showcase .pause[hidden] {
+  display: none;
 }
 
 .stack-layers .range {
-    margin-left: auto;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--fg-subtle);
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--fg-subtle);
 }
 
-.stack-layers ol {
-    position: relative;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+.showcase .pause:not([hidden]) + .range {
+  margin-left: 0;
 }
 
-.stack-layers ol::before {
-    content: "";
-    position: absolute;
-    top: 0.75rem;
-    bottom: 0.75rem;
-    left: 11px;
-    width: 1px;
-    background: linear-gradient(var(--accent), var(--line-strong), var(--counter));
+/* Slides share one grid cell, so the panel keeps the height of the tallest slide. */
+.showcase .slides {
+  display: grid;
 }
 
-.stack-layers ol > li {
-    position: relative;
-    display: grid;
-    grid-template-columns: 1.5rem minmax(0, 1fr);
-    gap: 1rem;
-    padding-block: clamp(0.3rem, 0.9vh, 0.75rem);
-    border-bottom: 1px solid var(--line);
+/* The new slide fades in only after the old one has faded out, so the two never overlap. */
+.showcase .slide {
+  grid-area: 1 / 1;
+  transition:
+    opacity 0.3s ease-out 0.25s,
+    visibility 0s linear 0.25s;
 }
 
-.stack-layers ol > li:last-child {
-    border-bottom: 0;
+/* Once the script runs, inactive slides stay in the layout but are invisible and inert. */
+.showcase.is-live .slide:not(.is-active) {
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.2s ease-in,
+    visibility 0s linear 0.2s;
 }
 
-.stack-layers .step {
-    display: grid;
-    place-items: center;
-    width: 23px;
-    height: 23px;
-    margin-top: 0.25rem;
-    border: 1px solid var(--line-strong);
-    border-radius: 50%;
-    background: var(--surface);
-    color: var(--fg-subtle);
-    font-family: var(--font-mono);
-    font-size: 10px;
+.showcase .slide-title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
 }
 
-.stack-layers li:first-child .step {
-    border-color: var(--accent);
-    color: var(--accent);
+.showcase .slide-lead {
+  margin: 0.25rem 0 clamp(0.5rem, 1.4vh, 1rem);
+  color: var(--fg-muted);
+  font-size: 0.875rem;
 }
 
-.stack-layers li > div {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.375rem 1rem;
+.showcase .slide-projects {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
 }
 
-.stack-layers .label {
-    font-weight: 600;
+.showcase .slide-projects a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding-block: clamp(0.4rem, 1vh, 0.7rem);
+  border-bottom: 1px solid var(--line);
+  color: var(--fg);
+  text-decoration: none;
+  transition: color 0.2s;
 }
 
-.stack-layers a.chip {
-    text-decoration: none;
-    transition: border-color 0.2s, color 0.2s;
+.showcase .slide-projects a:hover {
+  color: var(--accent);
 }
 
-.stack-layers a.chip:hover {
-    border-color: var(--accent);
-    color: var(--fg);
+.showcase .slide-projects .name {
+  font-weight: 600;
+}
+
+.showcase .slide-projects .meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--fg-subtle);
+}
+
+/* On a phone the dots already show the position, so the counter goes. */
+@media (max-width: 30rem) {
+  .showcase.is-live .range {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase .slide,
+  .showcase .dot .fill {
+    transition: none;
+  }
 }
