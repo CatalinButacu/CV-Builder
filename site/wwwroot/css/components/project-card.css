@@ -41,11 +41,10 @@
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  /* One hue per cover, light to dark: every shade on the card shares the project's hue. */
   background: linear-gradient(
     135deg in oklch,
     oklch(0.55 0.15 var(--hue)),
-    oklch(0.3 0.09 var(--hue))
+    oklch(0.3 0.09 calc(var(--hue) + 50))
   );
 }
 
