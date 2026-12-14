@@ -12,6 +12,16 @@
     <meta property="og:title" content="@Spec.Title" />
     <meta property="og:description" content="@Spec.Description" />
     <meta property="og:url" content="@Address" />
+    <meta property="og:site_name" content="Cătălin Butacu" />
+    @* Link preview card for LinkedIn, Slack, X and others. The image URL must be absolute. *@
+    <meta property="og:image" content="@PreviewImage" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Cătălin Butacu, software engineer working in C++ and machine learning" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="@Spec.Title" />
+    <meta name="twitter:description" content="@Spec.Description" />
+    <meta name="twitter:image" content="@PreviewImage" />
     <meta name="theme-color" content="#f9f9fb" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0e0d14" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -40,4 +50,7 @@
     [Parameter, EditorRequired] public PageSpec Spec { get; set; } = default!;
 
     private string Address => Site.Origin + Site.Base + (Spec.Path == "404.html" ? "" : Spec.Path);
+
+    // 1200x630 PNG in wwwroot/img, rendered from the home page hero.
+    private string PreviewImage => Site.Origin + Site.Base + "img/og-preview.png";
 }
