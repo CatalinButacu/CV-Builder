@@ -26,7 +26,7 @@ public static class Site
     // The colour palettes, in rotation order. Each has a file in wwwroot/css/palettes.
     public static readonly string[] Palettes =
     [
-        "letterpress", "blueprint", "field-notes", "gallery",
+        "field-notes", "blueprint", "letterpress", "gallery",
     ];
 }
 

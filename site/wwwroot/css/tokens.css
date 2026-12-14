@@ -11,9 +11,9 @@
      font-variant-numeric: slashed-zero (checked by rendering both in Edge on Windows 11). */
   --font-mono: ui-monospace, Consolas, "Cascadia Code", Menlo, monospace;
 
-  --surface: var(--bg);
+  --surface: color-mix(in srgb, var(--paper) 38%, white);
   --bg-deep: color-mix(in srgb, var(--fg) 4%, var(--bg));
-  --surface-raised: var(--bg-deep);
+  --surface-raised: color-mix(in srgb, var(--surface) 94%, var(--fg));
   --fg-muted: color-mix(in srgb, var(--fg) 82%, var(--bg));
   --fg-subtle: color-mix(in srgb, var(--fg) 74%, var(--bg));
   --line: color-mix(in srgb, var(--fg) 15%, var(--bg));
@@ -25,13 +25,13 @@
   --success: var(--accent);
   --warning: var(--fg);
   --warning-fg: var(--fg);
-  --pattern-opacity: 0.21;
+  --pattern-opacity: 0.26;
   --glass: 90%;
   --glass-blur: 14px;
-  --elev-key: rgb(0 0 0 / 5%);
-  --elev-ambient: rgb(0 0 0 / 8%);
-  --elev-accent: var(--elev-ambient);
-  --elev-inset: inset 0 0 0 transparent;
+  --elev-key: color-mix(in srgb, var(--ink) 12%, transparent);
+  --elev-ambient: color-mix(in srgb, var(--ink) 19%, transparent);
+  --elev-accent: color-mix(in srgb, var(--accent) 32%, transparent);
+  --elev-inset: inset 0 1px 0 rgb(255 255 255 / 55%);
   --shadow-elev-1:
     var(--elev-inset), 0 1px 2px var(--elev-key),
     0 2px 8px -2px var(--elev-ambient);
@@ -50,6 +50,8 @@
 
 :root[data-mode="dark"] {
   color-scheme: dark;
+  --surface: color-mix(in srgb, var(--ink) 91%, var(--paper));
+  --elev-inset: inset 0 1px 0 rgb(255 255 255 / 12%);
   --bg: var(--ink);
   --fg: var(--paper);
   --accent: var(--night);

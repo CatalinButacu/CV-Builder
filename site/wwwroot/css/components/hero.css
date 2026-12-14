@@ -135,6 +135,10 @@
   padding-bottom: 0.25rem;
 }
 
+.hero h1 span:last-child {
+  color: var(--accent);
+}
+
 .hero-sub {
   max-width: 36rem;
   margin: 0;
