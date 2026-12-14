@@ -67,25 +67,36 @@
 }
 
 .swatches {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 0.5rem;
 }
 
 .swatch {
-  width: 1.75rem;
-  height: 1.75rem;
-  border: 2px solid transparent;
-  border-radius: 50%;
-  /* Each swatch carries its own data-palette, so these read that palette's duo. */
-  background: linear-gradient(
-    135deg,
-    oklch(0.62 var(--accent-c) var(--accent-h)) 50%,
-    oklch(0.68 var(--counter-c) var(--counter-h)) 50%
-  );
-  background-clip: padding-box;
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.375rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  color: var(--fg);
+  background: var(--bg);
+  text-transform: capitalize;
   cursor: pointer;
 }
 
+.swatch::before {
+  content: "";
+  height: 1rem;
+  border-radius: 0.25rem;
+  background: linear-gradient(90deg, var(--paper) 40%, var(--ink) 40% 80%, var(--day) 80%);
+}
+
+[data-mode="dark"] .swatch::before {
+  background: linear-gradient(90deg, var(--ink) 40%, var(--paper) 40% 80%, var(--night) 80%);
+}
+
+.swatch:hover,
 .swatch[aria-checked="true"] {
-  border-color: var(--fg);
+  border-color: var(--accent);
+  background: var(--accent-soft);
 }

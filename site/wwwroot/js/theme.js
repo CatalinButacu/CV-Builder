@@ -28,9 +28,10 @@
 
     // `palette` is 'rotate' or the name of a pinned palette.
     let mode = read('theme-mode', 'system');
-    let palette = read('theme-palette', 'rotate');
+    let palette = read('theme-palette', palettes[0]);
     applyMode(mode);
-    root.dataset.palette = palettes.includes(palette) ? palette : nextInRotation();
+    root.dataset.palette = palette === 'rotate' ? nextInRotation() :
+        palettes.includes(palette) ? palette : palettes[0];
     system.addEventListener('change', () => applyMode(mode));
 
     // --- The menu. Its markup arrives after this script, so wiring waits for the page.

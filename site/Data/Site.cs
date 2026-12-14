@@ -26,7 +26,7 @@ public static class Site
     // The colour palettes, in rotation order. Each has a file in wwwroot/css/palettes.
     public static readonly string[] Palettes =
     [
-        "cobalt-magenta", "violet-cyan", "emerald-indigo", "tangerine-fuchsia", "crimson-amber", "teal-coral",
+        "letterpress", "blueprint", "field-notes", "gallery",
     ];
 }
 

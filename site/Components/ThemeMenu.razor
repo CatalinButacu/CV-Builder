@@ -18,9 +18,8 @@
         <div class="swatches" role="radiogroup" aria-labelledby="theme-palette-label">
             @foreach (var palette in Site.Palettes)
             {
-                // data-palette also gives the swatch that palette's own two colours.
                 <button type="button" role="radio" class="swatch" aria-checked="false" data-palette="@palette" data-pick="@palette"
-                        title="@palette.Replace('-', ' ')" aria-label="@palette.Replace('-', ' ')"></button>
+                        title="@palette.Replace('-', ' ')" aria-label="@palette.Replace('-', ' ')">@palette.Replace('-', ' ')</button>
             }
         </div>
         <div class="segmented">
