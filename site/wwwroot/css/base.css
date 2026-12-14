@@ -39,29 +39,7 @@ html {
 }
 
 html {
-  /* Offset pools of colour fade into the page within the first viewport. */
   background-color: var(--bg);
-  background-image:
-    radial-gradient(
-      ellipse 67% 72% at 91% 26%,
-      color-mix(in srgb, var(--accent) 25%, transparent),
-      color-mix(in srgb, var(--accent) 17%, transparent) 34%,
-      color-mix(in srgb, var(--accent) 4%, transparent) 72%,
-      transparent
-    ),
-    radial-gradient(
-      ellipse 58% 64% at 4% 5%,
-      color-mix(in srgb, var(--fg) 12%, transparent),
-      color-mix(in srgb, var(--fg) 4%, transparent) 58%,
-      transparent
-    ),
-    radial-gradient(
-      ellipse 48% 32% at 28% 67%,
-      color-mix(in srgb, var(--accent) 10%, transparent),
-      transparent
-    );
-  background-size: 100% 100svh;
-  background-repeat: no-repeat;
 }
 
 body {
