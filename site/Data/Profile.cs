@@ -134,7 +134,7 @@ public static class Profile
             "Supported participants with rules, resources, and real-time assistance.",
             "Facilitated communication between organisers, industry mentors, and teams.",
         ]),
-        new("IT Responsible | BEST Training Weekend", "Jan 2021 – May 2022",
+        new("IT Responsible | BEST Training Weekend", "Jan 2021 – May 2021",
         [
             "Developed and maintained the event website using HTML, CSS, and JavaScript.",
             "Collaborated with design and marketing responsible members on content, branding, and technical setup.",

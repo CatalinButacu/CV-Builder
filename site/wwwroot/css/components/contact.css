@@ -32,11 +32,11 @@
 
 @media (max-width: 36rem) {
     #contact {
-        padding-block: 2rem;
+        padding-block: clamp(1.5rem, 4svh, 2rem);
     }
 
     #contact .section-head {
-        margin-bottom: 1.5rem;
+        margin-bottom: clamp(1rem, 3svh, 1.5rem);
     }
 
     .contact-links {

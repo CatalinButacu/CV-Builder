@@ -200,6 +200,11 @@
   .hero-proof {
     margin-top: 1rem;
   }
+
+  .hero-cta .btn {
+    flex-grow: 1;
+    min-height: clamp(3.25rem, 7svh, 3.75rem);
+  }
 }
 
 .tech {
