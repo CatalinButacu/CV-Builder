@@ -412,8 +412,14 @@ const backdropScene = (canvas) => {
       return;
     }
     requestAnimationFrame(loop);
-    if (frame - lastDraw < FRAME) return;
-    lastDraw = frame;
+    const since = frame - lastDraw;
+    // Allow 1 ms of jitter: on a 60 Hz screen a frame arrives every 16.7 ms, and a draw due at
+    // 33.3 ms must not slip to the third frame (20 fps).
+    if (since < FRAME - 1) return;
+    // Keep the leftover, so draws stay on a steady 30 fps grid instead of drifting late.
+    // A frame inside the 1 ms tolerance (since < FRAME) has no leftover; after a long pause, restart.
+    const leftover = since >= FRAME && since <= FRAME * 3 ? since % FRAME : 0;
+    lastDraw = frame - leftover;
     draw();
   };
 
