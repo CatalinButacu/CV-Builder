@@ -19,7 +19,7 @@
     const look = () => {
         const style = getComputedStyle(root);
         return {
-            colours: [style.getPropertyValue('--accent').trim(), style.getPropertyValue('--counter').trim()],
+            colours: [style.getPropertyValue('--accent').trim(), style.getPropertyValue('--fg').trim()],
             dark: root.dataset.mode === 'dark',
         };
     };

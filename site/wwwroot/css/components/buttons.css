@@ -31,7 +31,6 @@
   font-size: 1rem;
 }
 
-/* A shadow under a coloured button takes the button's colour, not grey. */
 .btn.primary {
   background: var(--accent);
   color: var(--accent-fg);

@@ -43,8 +43,6 @@ html {
 }
 
 body {
-  /* Own stacking context, so body::before paints above the page colour
-       and below the content. */
   position: relative;
   isolation: isolate;
   margin: 0;
@@ -62,95 +60,4 @@ a {
 
 a:hover {
   text-decoration: underline;
-}
-
-/* The palette's colours as faint glows behind the top of the page only.
-   They fade out before the reading sections, which sit on the plain page. */
-body::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: min(60rem, 130svh);
-  z-index: -1;
-  background:
-    radial-gradient(
-      40rem 28rem at 90% 6%,
-      color-mix(in oklch, var(--blob-b) 100%, transparent) 0%,
-      color-mix(in oklch, var(--blob-b) 73.8%, transparent) 13.3%,
-      color-mix(in oklch, var(--blob-b) 54.1%, transparent) 23.8%,
-      color-mix(in oklch, var(--blob-b) 38.2%, transparent) 32.9%,
-      color-mix(in oklch, var(--blob-b) 27.8%, transparent) 39.55%,
-      color-mix(in oklch, var(--blob-b) 19.4%, transparent) 45.5%,
-      color-mix(in oklch, var(--blob-b) 12.6%, transparent) 51.1%,
-      color-mix(in oklch, var(--blob-b) 7.5%, transparent) 56.14%,
-      color-mix(in oklch, var(--blob-b) 4.2%, transparent) 60.27%,
-      color-mix(in oklch, var(--blob-b) 2.1%, transparent) 63.7%,
-      color-mix(in oklch, var(--blob-b) 0.8%, transparent) 66.64%,
-      color-mix(in oklch, var(--blob-b) 0.2%, transparent) 68.74%,
-      color-mix(in oklch, var(--blob-b) 0%, transparent) 70%
-    ),
-    radial-gradient(
-      34rem 24rem at 62% 0%,
-      color-mix(in oklch, var(--blob-a) 100%, transparent) 0%,
-      color-mix(in oklch, var(--blob-a) 73.8%, transparent) 13.3%,
-      color-mix(in oklch, var(--blob-a) 54.1%, transparent) 23.8%,
-      color-mix(in oklch, var(--blob-a) 38.2%, transparent) 32.9%,
-      color-mix(in oklch, var(--blob-a) 27.8%, transparent) 39.55%,
-      color-mix(in oklch, var(--blob-a) 19.4%, transparent) 45.5%,
-      color-mix(in oklch, var(--blob-a) 12.6%, transparent) 51.1%,
-      color-mix(in oklch, var(--blob-a) 7.5%, transparent) 56.14%,
-      color-mix(in oklch, var(--blob-a) 4.2%, transparent) 60.27%,
-      color-mix(in oklch, var(--blob-a) 2.1%, transparent) 63.7%,
-      color-mix(in oklch, var(--blob-a) 0.8%, transparent) 66.64%,
-      color-mix(in oklch, var(--blob-a) 0.2%, transparent) 68.74%,
-      color-mix(in oklch, var(--blob-a) 0%, transparent) 70%
-    ),
-    radial-gradient(
-      30rem 24rem at 100% 58%,
-      color-mix(in oklch, var(--blob-c) 100%, transparent) 0%,
-      color-mix(in oklch, var(--blob-c) 73.8%, transparent) 13.3%,
-      color-mix(in oklch, var(--blob-c) 54.1%, transparent) 23.8%,
-      color-mix(in oklch, var(--blob-c) 38.2%, transparent) 32.9%,
-      color-mix(in oklch, var(--blob-c) 27.8%, transparent) 39.55%,
-      color-mix(in oklch, var(--blob-c) 19.4%, transparent) 45.5%,
-      color-mix(in oklch, var(--blob-c) 12.6%, transparent) 51.1%,
-      color-mix(in oklch, var(--blob-c) 7.5%, transparent) 56.14%,
-      color-mix(in oklch, var(--blob-c) 4.2%, transparent) 60.27%,
-      color-mix(in oklch, var(--blob-c) 2.1%, transparent) 63.7%,
-      color-mix(in oklch, var(--blob-c) 0.8%, transparent) 66.64%,
-      color-mix(in oklch, var(--blob-c) 0.2%, transparent) 68.74%,
-      color-mix(in oklch, var(--blob-c) 0%, transparent) 70%
-    ),
-    radial-gradient(
-      26rem 18rem at 0% 0%,
-      color-mix(in oklch, var(--blob-d) 100%, transparent) 0%,
-      color-mix(in oklch, var(--blob-d) 73.8%, transparent) 13.3%,
-      color-mix(in oklch, var(--blob-d) 54.1%, transparent) 23.8%,
-      color-mix(in oklch, var(--blob-d) 38.2%, transparent) 32.9%,
-      color-mix(in oklch, var(--blob-d) 27.8%, transparent) 39.55%,
-      color-mix(in oklch, var(--blob-d) 19.4%, transparent) 45.5%,
-      color-mix(in oklch, var(--blob-d) 12.6%, transparent) 51.1%,
-      color-mix(in oklch, var(--blob-d) 7.5%, transparent) 56.14%,
-      color-mix(in oklch, var(--blob-d) 4.2%, transparent) 60.27%,
-      color-mix(in oklch, var(--blob-d) 2.1%, transparent) 63.7%,
-      color-mix(in oklch, var(--blob-d) 0.8%, transparent) 66.64%,
-      color-mix(in oklch, var(--blob-d) 0.2%, transparent) 68.74%,
-      color-mix(in oklch, var(--blob-d) 0%, transparent) 70%
-    );
-  mask-image: linear-gradient(
-    rgb(0 0 0 / 1) 30%,
-    rgb(0 0 0 / 0.738) 43.3%,
-    rgb(0 0 0 / 0.541) 53.8%,
-    rgb(0 0 0 / 0.382) 62.9%,
-    rgb(0 0 0 / 0.278) 69.55%,
-    rgb(0 0 0 / 0.194) 75.5%,
-    rgb(0 0 0 / 0.126) 81.1%,
-    rgb(0 0 0 / 0.075) 86.14%,
-    rgb(0 0 0 / 0.042) 90.27%,
-    rgb(0 0 0 / 0.021) 93.7%,
-    rgb(0 0 0 / 0.008) 96.64%,
-    rgb(0 0 0 / 0.002) 98.74%,
-    rgb(0 0 0 / 0) 100%
-  );
-  pointer-events: none;
 }

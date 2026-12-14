@@ -36,16 +36,11 @@
 
 /* Project cover */
 .cover {
-  /* Near-white in the project's hue, for the grid and the watermark. */
-  --cover-ink: oklch(0.98 0.02 var(--hue));
+  --cover-ink: var(--paper);
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: linear-gradient(
-    135deg in oklch,
-    oklch(0.55 0.15 var(--hue)),
-    oklch(0.3 0.09 calc(var(--hue) + 50))
-  );
+  background: var(--ink);
 }
 
 .cover .cover-grid {

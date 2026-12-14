@@ -1,21 +1,15 @@
-/* Frosted glass: the surface colour is part see-through, and whatever lies
-   behind it is blurred, so text on top stays easy to read. The sheen runs
-   from a lighter top-left corner to a clearer bottom-right one. */
 .surface {
-  --glass-tint: color-mix(in oklch, var(--surface) var(--glass), transparent);
-  background: linear-gradient(
-    135deg in oklch,
-    color-mix(in oklch, var(--surface) calc(var(--glass) + 14%), transparent),
-    var(--glass-tint)
-  );
-  border: 1px solid color-mix(in oklch, var(--line-strong) 55%, transparent);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.7);
-  backdrop-filter: blur(var(--glass-blur)) saturate(1.7);
+  background: color-mix(in srgb, var(--surface) var(--glass), transparent);
+  border: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
 }
 
-/* Glass inside glass cannot see the page behind its parent, so it is nearly solid. */
+/* Nested surfaces keep text legible without a second layer of blur. */
 .surface .surface {
-  --glass: 90%;
+  background: var(--surface);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 /* Solid surfaces where blurring is not available, or the visitor asked for less transparency. */
@@ -35,18 +29,6 @@
   }
 }
 
-.gradient-text {
-  background: linear-gradient(
-    100deg in oklch,
-    var(--accent) 10%,
-    var(--counter) 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* Accent-to-counter hairline that fades in on hover. */
 .gradient-border {
   position: relative;
 }
@@ -56,41 +38,7 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(
-    135deg,
-    color-mix(in oklch, var(--accent) 100%, transparent) 0%,
-    color-mix(in oklch, var(--accent) 73.8%, transparent) 7.6%,
-    color-mix(in oklch, var(--accent) 54.1%, transparent) 13.6%,
-    color-mix(in oklch, var(--accent) 38.2%, transparent) 18.8%,
-    color-mix(in oklch, var(--accent) 27.8%, transparent) 22.6%,
-    color-mix(in oklch, var(--accent) 19.4%, transparent) 26%,
-    color-mix(in oklch, var(--accent) 12.6%, transparent) 29.2%,
-    color-mix(in oklch, var(--accent) 7.5%, transparent) 32.08%,
-    color-mix(in oklch, var(--accent) 4.2%, transparent) 34.44%,
-    color-mix(in oklch, var(--accent) 2.1%, transparent) 36.4%,
-    color-mix(in oklch, var(--accent) 0.8%, transparent) 38.08%,
-    color-mix(in oklch, var(--accent) 0.2%, transparent) 39.28%,
-    color-mix(in oklch, var(--accent) 0%, transparent) 40%,
-    color-mix(in oklch, var(--counter) 0%, transparent) 60%,
-    color-mix(in oklch, var(--counter) 0.2%, transparent) 60.72%,
-    color-mix(in oklch, var(--counter) 0.8%, transparent) 61.92%,
-    color-mix(in oklch, var(--counter) 2.1%, transparent) 63.6%,
-    color-mix(in oklch, var(--counter) 4.2%, transparent) 65.56%,
-    color-mix(in oklch, var(--counter) 7.5%, transparent) 67.92%,
-    color-mix(in oklch, var(--counter) 12.6%, transparent) 70.8%,
-    color-mix(in oklch, var(--counter) 19.4%, transparent) 74%,
-    color-mix(in oklch, var(--counter) 27.8%, transparent) 77.4%,
-    color-mix(in oklch, var(--counter) 38.2%, transparent) 81.2%,
-    color-mix(in oklch, var(--counter) 54.1%, transparent) 86.4%,
-    color-mix(in oklch, var(--counter) 73.8%, transparent) 92.4%,
-    color-mix(in oklch, var(--counter) 100%, transparent) 100%
-  );
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
+  border: 1px solid var(--accent);
   opacity: 0;
   transition: opacity 0.3s var(--ease-out-expo);
   pointer-events: none;
