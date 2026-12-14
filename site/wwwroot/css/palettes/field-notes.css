@@ -1,7 +1,6 @@
-:root,
 [data-palette="field-notes"] {
-  --paper: #DDF6EA;
-  --ink: #0B3934;
-  --day: #AF3624;
-  --night: #FF977F;
+  --paper: #F6F5E9;
+  --ink: #17382E;
+  --day: #90470A;
+  --night: #FFB563;
 }
