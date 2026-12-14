@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <filter id="ink" color-interpolation-filters="sRGB">
+    <feColorMatrix values="0 0 0 0 0
+                           0 0 0 0 0
+                           0 0 0 0 0
+                           -0.3 -0.8 -0.15 1.15 0"/>
+  </filter>
+</svg>
