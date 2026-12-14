@@ -36,13 +36,16 @@
 
 /* Project cover */
 .cover {
+  /* Near-white in the project's hue, for the grid and the watermark. */
+  --cover-ink: oklch(0.98 0.02 var(--hue));
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
+  /* One hue per cover, light to dark: every shade on the card shares the project's hue. */
   background: linear-gradient(
     135deg in oklch,
     oklch(0.55 0.15 var(--hue)),
-    oklch(0.3 0.09 calc(var(--hue) + 50))
+    oklch(0.3 0.09 var(--hue))
   );
 }
 
@@ -51,18 +54,34 @@
   inset: 0;
   opacity: 0.14;
   background-image:
-    linear-gradient(#fff 1px, transparent 1px),
-    linear-gradient(90deg, #fff 1px, transparent 1px);
+    linear-gradient(var(--cover-ink) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cover-ink) 1px, transparent 1px);
   background-size: 32px 32px;
-  mask-image: linear-gradient(160deg, black 10%, transparent 75%);
+  mask-image: linear-gradient(
+    160deg,
+    rgb(0 0 0 / 1) 10%,
+    rgb(0 0 0 / 0.738) 22.35%,
+    rgb(0 0 0 / 0.541) 32.1%,
+    rgb(0 0 0 / 0.382) 40.55%,
+    rgb(0 0 0 / 0.278) 46.725%,
+    rgb(0 0 0 / 0.194) 52.25%,
+    rgb(0 0 0 / 0.126) 57.45%,
+    rgb(0 0 0 / 0.075) 62.13%,
+    rgb(0 0 0 / 0.042) 65.965%,
+    rgb(0 0 0 / 0.021) 69.15%,
+    rgb(0 0 0 / 0.008) 71.88%,
+    rgb(0 0 0 / 0.002) 73.83%,
+    rgb(0 0 0 / 0) 75%
+  );
 }
 
 .cover .watermark {
   position: absolute;
   left: 1rem;
   bottom: 0.25rem;
-  color: #fff;
+  color: var(--cover-ink);
   font-family: var(--font-mono);
+  font-variant-numeric: slashed-zero tabular-nums;
   font-size: clamp(2rem, 6vw, 3rem);
   font-weight: 700;
   line-height: 1;
@@ -122,6 +141,7 @@
   padding-top: 0.75rem;
   border-top: 1px solid var(--line);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-variant-numeric: slashed-zero tabular-nums;
+  font-size: 0.8125rem;
   color: var(--fg-subtle);
 }
