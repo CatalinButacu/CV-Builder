@@ -10,7 +10,22 @@
   bottom: 2rem;
   left: 7px;
   width: 1px;
-  background: linear-gradient(var(--accent), var(--line), transparent);
+  background: linear-gradient(
+    var(--accent) 0%,
+    color-mix(in oklch, var(--line) 100%, transparent) 50%,
+    color-mix(in oklch, var(--line) 73.8%, transparent) 59.5%,
+    color-mix(in oklch, var(--line) 54.1%, transparent) 67%,
+    color-mix(in oklch, var(--line) 38.2%, transparent) 73.5%,
+    color-mix(in oklch, var(--line) 27.8%, transparent) 78.25%,
+    color-mix(in oklch, var(--line) 19.4%, transparent) 82.5%,
+    color-mix(in oklch, var(--line) 12.6%, transparent) 86.5%,
+    color-mix(in oklch, var(--line) 7.5%, transparent) 90.1%,
+    color-mix(in oklch, var(--line) 4.2%, transparent) 93.05%,
+    color-mix(in oklch, var(--line) 2.1%, transparent) 95.5%,
+    color-mix(in oklch, var(--line) 0.8%, transparent) 97.6%,
+    color-mix(in oklch, var(--line) 0.2%, transparent) 99.1%,
+    color-mix(in oklch, var(--line) 0%, transparent) 100%
+  );
 }
 
 .timeline ol,

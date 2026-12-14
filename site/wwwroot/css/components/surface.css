@@ -59,10 +59,32 @@
   padding: 1px;
   background: linear-gradient(
     135deg,
-    var(--accent),
-    transparent 40%,
-    transparent 60%,
-    var(--counter)
+    color-mix(in oklch, var(--accent) 100%, transparent) 0%,
+    color-mix(in oklch, var(--accent) 73.8%, transparent) 7.6%,
+    color-mix(in oklch, var(--accent) 54.1%, transparent) 13.6%,
+    color-mix(in oklch, var(--accent) 38.2%, transparent) 18.8%,
+    color-mix(in oklch, var(--accent) 27.8%, transparent) 22.6%,
+    color-mix(in oklch, var(--accent) 19.4%, transparent) 26%,
+    color-mix(in oklch, var(--accent) 12.6%, transparent) 29.2%,
+    color-mix(in oklch, var(--accent) 7.5%, transparent) 32.08%,
+    color-mix(in oklch, var(--accent) 4.2%, transparent) 34.44%,
+    color-mix(in oklch, var(--accent) 2.1%, transparent) 36.4%,
+    color-mix(in oklch, var(--accent) 0.8%, transparent) 38.08%,
+    color-mix(in oklch, var(--accent) 0.2%, transparent) 39.28%,
+    color-mix(in oklch, var(--accent) 0%, transparent) 40%,
+    color-mix(in oklch, var(--counter) 0%, transparent) 60%,
+    color-mix(in oklch, var(--counter) 0.2%, transparent) 60.72%,
+    color-mix(in oklch, var(--counter) 0.8%, transparent) 61.92%,
+    color-mix(in oklch, var(--counter) 2.1%, transparent) 63.6%,
+    color-mix(in oklch, var(--counter) 4.2%, transparent) 65.56%,
+    color-mix(in oklch, var(--counter) 7.5%, transparent) 67.92%,
+    color-mix(in oklch, var(--counter) 12.6%, transparent) 70.8%,
+    color-mix(in oklch, var(--counter) 19.4%, transparent) 74%,
+    color-mix(in oklch, var(--counter) 27.8%, transparent) 77.4%,
+    color-mix(in oklch, var(--counter) 38.2%, transparent) 81.2%,
+    color-mix(in oklch, var(--counter) 54.1%, transparent) 86.4%,
+    color-mix(in oklch, var(--counter) 73.8%, transparent) 92.4%,
+    color-mix(in oklch, var(--counter) 100%, transparent) 100%
   );
   -webkit-mask:
     linear-gradient(#fff 0 0) content-box,
@@ -81,7 +103,8 @@
 
 .mono-label {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-variant-numeric: slashed-zero tabular-nums;
+  font-size: 0.8125rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--fg-subtle);
