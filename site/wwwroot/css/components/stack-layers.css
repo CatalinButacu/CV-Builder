@@ -2,7 +2,7 @@
 /* Its inner spacing follows the window's height, so the panel is never taller than the first screen. */
 .stack-layers {
   margin: 0;
-  padding: clamp(1rem, 2.4vh, 1.5rem);
+  padding: clamp(1rem, 2.4svh, 1.5rem);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-elev-2);
 }
@@ -13,7 +13,7 @@
   align-items: center;
   gap: 0.5rem 0.75rem;
   white-space: nowrap;
-  margin-bottom: clamp(0.75rem, 1.8vh, 1.25rem);
+  margin-bottom: clamp(0.75rem, 1.8svh, 1.25rem);
 }
 
 /* Dots: each one is a tab. The active one grows into a bar that fills over the slide's 15 seconds. */
@@ -67,11 +67,6 @@
   background: var(--accent);
 }
 
-.showcase .dot:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 1px;
-}
-
 .showcase .pause {
   margin-left: auto;
   padding: 0.125rem 0.5rem;
@@ -80,7 +75,8 @@
   background: none;
   color: var(--fg-subtle);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-variant-numeric: slashed-zero tabular-nums;
+  font-size: 0.8125rem;
   cursor: pointer;
 }
 
@@ -96,7 +92,8 @@
 .stack-layers .range {
   margin-left: auto;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-variant-numeric: slashed-zero tabular-nums;
+  font-size: 0.8125rem;
   color: var(--fg-subtle);
 }
 
@@ -134,7 +131,7 @@
 }
 
 .showcase .slide-lead {
-  margin: 0.25rem 0 clamp(0.5rem, 1.4vh, 1rem);
+  margin: 0.25rem 0 clamp(0.5rem, 1.4svh, 1rem);
   color: var(--fg-muted);
   font-size: 0.875rem;
 }
@@ -152,7 +149,7 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 0.25rem 1rem;
-  padding-block: clamp(0.4rem, 1vh, 0.7rem);
+  padding-block: clamp(0.4rem, 1svh, 0.7rem);
   border-bottom: 1px solid var(--line);
   color: var(--fg);
   text-decoration: none;
@@ -169,7 +166,8 @@
 
 .showcase .slide-projects .meta {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-variant-numeric: slashed-zero tabular-nums;
+  font-size: 0.8125rem;
   color: var(--fg-subtle);
 }
 

@@ -25,7 +25,8 @@
 .section-eyebrow {
   margin: 0 0 0.75rem;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-variant-numeric: slashed-zero tabular-nums;
+  font-size: 0.8125rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--accent);
