@@ -170,6 +170,38 @@
   }
 }
 
+/* Give the intro the first phone screen and reveal the project panel on scroll. */
+@media (max-width: 36rem) {
+  .hero {
+    --hero-top-space: clamp(1.75rem, 5svh, 3rem);
+    padding-block-start: var(--hero-top-space);
+  }
+
+  .hero-cols {
+    gap: 0;
+  }
+
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-block-size: calc(100svh - 5rem - var(--hero-top-space) + 0.75rem);
+    padding-block-end: clamp(3rem, 8svh, 5rem);
+  }
+
+  .hero-kicker {
+    margin-bottom: clamp(1.5rem, 4svh, 2rem);
+  }
+
+  .hero h1 {
+    line-height: 1.04;
+  }
+
+  .hero-proof {
+    margin-top: 1rem;
+  }
+}
+
 .tech {
   display: grid;
   gap: clamp(0.5rem, 1.5svh, 1rem);
