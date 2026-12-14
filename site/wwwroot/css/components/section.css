@@ -9,6 +9,11 @@
   contain-intrinsic-size: auto 48rem;
 }
 
+/* Lay out the homepage before fragment navigation calculates the Contact offset. */
+.page:has(#contact) .section {
+  content-visibility: visible;
+}
+
 .section-head {
   display: flex;
   flex-wrap: wrap;

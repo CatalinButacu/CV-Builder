@@ -91,14 +91,6 @@
   }
 }
 
-/* "Contact" on the smallest phones: the home page's "Get in touch" button still leads there,
-   and the footer links to LinkedIn on every page. */
-@media (max-width: 23rem) {
-  .header nav a:last-child {
-    display: none;
-  }
-}
-
 .page {
   padding-top: 5rem;
 }

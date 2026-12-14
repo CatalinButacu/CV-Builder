@@ -29,3 +29,22 @@
     font-weight: 600;
     overflow-wrap: anywhere;
 }
+
+@media (max-width: 36rem) {
+    #contact {
+        padding-block: 2rem;
+    }
+
+    #contact .section-head {
+        margin-bottom: 1.5rem;
+    }
+
+    .contact-links {
+        gap: 0.75rem;
+    }
+
+    .contact-links a {
+        gap: 0.25rem;
+        padding: 1rem;
+    }
+}
