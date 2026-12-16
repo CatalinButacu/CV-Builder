@@ -47,7 +47,7 @@ Site.ThemeScript = File.ReadAllText(Path.Combine(assets, "js", "theme.js"));
 const string Name = "Cătălin Butacu";
 var pages = new List<PageSpec>
 {
-    new("", typeof(Home), [], $"{Name} · Software Engineer | AI/ML & Systems Performance", Profile.Person.Summary),
+    new("", typeof(Home), [], $"{Name} · {Profile.Headline}", Profile.Person.Summary),
     new("projects/", typeof(Projects), [], $"Projects · {Name}",
         "Machine learning, generative AI, computer vision, security and optimisation projects, each with public source code."),
     new("about/", typeof(About), [], $"About · {Name}",

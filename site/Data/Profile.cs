@@ -12,6 +12,9 @@ public sealed record SkillGroup(string Group, string[] Items);
 // Content mirrors resume.tex in the repo root. Update both together.
 public static class Profile
 {
+    public const string Specialties = "Agentic AI, Machine Learning & System Performance";
+    public const string Headline = "Software Engineer | " + Specialties;
+
     public static readonly Person Person = new(
         Name: "Butacu Ionel-Cătălin",
         ShortName: "Cătălin Butacu",
