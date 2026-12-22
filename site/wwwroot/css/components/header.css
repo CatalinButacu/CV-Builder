@@ -30,12 +30,13 @@
   width: 100%;
   min-width: 0;
   height: auto;
-  filter: url("img/ink.svg#ink");
   transform: scale(1.2);
 }
 
+/* The PNG is black ink on a transparent background. Safari ignores filters kept in
+   another SVG file, so the dark mode uses invert(), which every browser supports. */
 :root[data-mode="dark"] .brand img {
-  filter: url("img/ink.svg#ink") invert(1);
+  filter: invert(1);
 }
 
 /* The menu stays on one row. On narrow screens it drops the links that have another way in. */
