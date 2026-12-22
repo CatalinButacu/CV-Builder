@@ -9,8 +9,12 @@ public sealed record PageSpec(string Path, Type Component, Dictionary<string, ob
 // Set once by Program.cs before any page is rendered.
 public static class Site
 {
-    // The path the site is served under: "/" locally, "/CV-Builder/" on GitHub Pages.
+    // The path the site is served under: "/" locally, "/<repo name>/" on GitHub Pages.
+    // CI reads it from GitHub, so a repo rename needs no code change.
     public static string Base { get; set; } = "/";
+
+    // The source repository, for the footer link. CI passes the current one.
+    public static string Repository { get; set; } = "";
 
     // Scheme and host, without a trailing slash.
     public static string Origin { get; set; } = "";

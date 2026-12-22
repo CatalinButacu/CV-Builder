@@ -3,7 +3,7 @@
 // and no .NET runtime, which is what keeps the site fast.
 //
 //   dotnet run                                  build into dist/
-//   dotnet run -- --base /CV-Builder/ --site https://example.github.io --out ../publish
+//   dotnet run -- --base /CV/ --site https://example.github.io --repo https://github.com/owner/CV --out ../publish
 //
 // Run it from the site/ folder.
 
@@ -32,6 +32,7 @@ var outDir = Path.GetFullPath(Arg("--out") ?? "dist");
 Site.Base = "/" + (Arg("--base") ?? "/").Trim('/') + "/";
 if (Site.Base == "//") Site.Base = "/";
 Site.Origin = (Arg("--site") ?? "https://catalinbutacu.github.io").TrimEnd('/');
+Site.Repository = (Arg("--repo") ?? "https://github.com/CatalinButacu/CV").TrimEnd('/');
 Site.CounterUrl = (Environment.GetEnvironmentVariable("VISIT_COUNTER_URL") ?? "").Trim().TrimEnd('/');
 if (Site.CounterUrl != "" && (!Uri.TryCreate(Site.CounterUrl, UriKind.Absolute, out var counterUri)
     || counterUri.Scheme != Uri.UriSchemeHttps || counterUri.AbsolutePath != "/"
