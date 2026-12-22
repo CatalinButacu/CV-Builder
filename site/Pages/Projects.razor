@@ -1,11 +1,51 @@
 @page "/projects"
+@using System.Text.Json
 
 <Section Eyebrow="Work" Title="Projects" PageHeading="true"
-         Subtitle="@($"Generative AI, computer vision, security and optimisation work — {ProjectCatalog.All.Length} entries, each with public source code.")">
-    <ul class="project-grid">
-        @foreach (var project in ProjectCatalog.All)
-        {
-            <li><ProjectCard Project="project" /></li>
-        }
-    </ul>
+         Subtitle="Generative AI, computer vision, security and optimisation work with public source code.">
+    <div data-project-list>
+        <div class="project-filters" role="group" aria-label="Filter projects" hidden>
+            <label>
+                Project type
+                <select data-project-type>
+                    <option value="">All types</option>
+                    @foreach (var kind in Kinds)
+                    {
+                        <option value="@kind">@kind</option>
+                    }
+                </select>
+            </label>
+            <label>
+                Technology
+                <select data-project-technology>
+                    <option value="">All technologies</option>
+                    @foreach (var technology in Technologies)
+                    {
+                        <option value="@technology">@technology</option>
+                    }
+                </select>
+            </label>
+            <button type="button" class="btn secondary" data-project-reset>Clear filters</button>
+        </div>
+
+        <p class="project-results" role="status">@ProjectCatalog.All.Length projects</p>
+        <ul class="project-grid">
+            @foreach (var project in ProjectCatalog.All)
+            {
+                <li data-kind="@project.Kind" data-stack="@JsonSerializer.Serialize(project.Stack)">
+                    <ProjectCard Project="project" />
+                </li>
+            }
+        </ul>
+    </div>
 </Section>
+
+<script src="js/project-filters.js" defer></script>
+
+@code {
+    private static readonly string[] Kinds = ProjectCatalog.All.Select(project => project.Kind)
+        .Distinct().Order(StringComparer.OrdinalIgnoreCase).ToArray();
+
+    private static readonly string[] Technologies = ProjectCatalog.All.SelectMany(project => project.Stack)
+        .Distinct().Order(StringComparer.OrdinalIgnoreCase).ToArray();
+}

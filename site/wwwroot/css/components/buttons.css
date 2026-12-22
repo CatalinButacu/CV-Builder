@@ -7,7 +7,10 @@
   min-height: 2.75rem;
   padding-inline: 1.25rem;
   border-radius: var(--radius-pill);
+  /* Safari gives buttons its system font unless told otherwise. */
+  font-family: inherit;
   font-size: 0.875rem;
+  cursor: pointer;
   font-weight: 500;
   white-space: nowrap;
   text-decoration: none;
