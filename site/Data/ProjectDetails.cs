@@ -53,6 +53,124 @@ public static class ProjectDetails
                     "Worked with the design and marketing responsibles on content, branding and technical setup.",
                 ]),
             ]),
+        ["epassword-manager"] = new(
+            "An open-source password manager that I am building. It is in progress.",
+            [
+                new("How it is built",
+                [
+                    "A C++ core with Qt screens, built with CMake.",
+                    "Separate modules for the vault, encryption, password health, sync and updates.",
+                    "Windows first, with Android planned.",
+                ]),
+            ]),
+        ["web-workshop"] = new(
+            "Materials and starter kits for a BEST Iași workshop on building a first website.",
+            [
+                new("Starter kits",
+                [
+                    "A blank kit to start a site from zero.",
+                    "A broken page with problems to find with Lighthouse.",
+                    "A finished reference page to compare with.",
+                ]),
+            ]),
+        ["evacuation-routes"] = new(
+            "A university team project: several agents learn evacuation routes while hazards spread.",
+            [
+                new("How it works",
+                [
+                    "Dyna-Q: Q-learning plus planning with a learned model of the environment.",
+                    "A custom grid environment with obstacles and exits.",
+                    "Flood, fire, earthquake and tornado hazards.",
+                ]),
+            ]),
+        ["ant-colony"] = new(
+            "A simulation of ants that search for food on a graph and follow pheromone trails.",
+            [
+                new("What can be changed",
+                [
+                    "The number of places and ants.",
+                    "How fast the pheromone trails fade and how often ants follow them.",
+                    "Where the food is placed, with benchmark runs to compare the settings.",
+                ]),
+            ]),
+        ["zenith"] = new(
+            "A personal project: a map of commute times, to help choose a home.",
+            [
+                new("What it does",
+                [
+                    "Takes up to three places you travel to, such as work or school.",
+                    "Draws travel time zones on the map for walking, cycling and public transport.",
+                    "Shows time estimates for the point under the pointer.",
+                ]),
+            ]),
+        ["gamification-tool"] = new(
+            "An internal gamification tool for BEST Iași, an NGO. In the summer of 2025 I mentored the 4 students who built it.",
+            [
+                new("The tool",
+                [
+                    "A web application in React and TypeScript, with Firebase for the data.",
+                    "A page for each department, with a leaderboard and a list of tasks.",
+                ]),
+            ]),
+        ["bachelor-thesis"] = new(
+            "My BSc thesis: a model that learns robot arm actions from camera recordings.",
+            [
+                new("How it works",
+                [
+                    "An Action Chunking Transformer policy, adapted from its open-source code.",
+                    "Trained on recordings from the RH20T dataset, in PyTorch.",
+                ]),
+            ]),
+        ["battleship"] = new(
+            "A university team project, team of three: a Battleship game against a rule-based opponent.",
+            [
+                new("How it works",
+                [
+                    "The opponent is a set of CLIPS rules.",
+                    "After a hit it searches the neighbouring squares, then follows the line of the ship.",
+                    "A graphical interface in Python.",
+                ]),
+            ]),
+        ["board-protocols"] = new(
+            "A course project: communication between BIG8051 boards, written in C.",
+            [
+                new("Protocols",
+                [
+                    "Master-slave: one board asks the others in turn.",
+                    "Token passing: the board that holds the token may send.",
+                    "Messages in ASCII hex or binary, over RS232 or RS485.",
+                ]),
+            ]),
+        ["face-blur"] = new(
+            "A course project: a MATLAB application that finds faces and blurs them, to protect privacy.",
+            [
+                new("What it does",
+                [
+                    "Works on an image file or on live video from a camera.",
+                    "Finds faces with a cascade detector from the Computer Vision Toolbox.",
+                    "Blurs a square or a circle, with an adjustable strength.",
+                ]),
+            ]),
+        ["pedometer"] = new(
+            "An Android step counter built by a university team. I was the team leader.",
+            [
+                new("In the app",
+                [
+                    "Detects steps with the motion sensor of the phone, in a background service.",
+                    "Works out the distance and the calories.",
+                    "User profiles and challenges.",
+                ]),
+            ]),
+        ["it-marathon"] = new(
+            "A social media front end built by a team of two in 2022. It is built on the open-source social-media-frontend project by eevan7a9, and it uses a mock API.",
+            [
+                new("In the app",
+                [
+                    "View posts, comments and user profiles.",
+                    "Register and sign in.",
+                    "Write, edit and delete posts and comments, and star posts.",
+                ]),
+            ]),
         ["smart-firewall"] = new(
             "A university team project: a firewall against SQL injection, tested with an Ubuntu Server defence machine and a Kali Linux attacker. I built the module that turns live traffic into Snort rules.",
             [

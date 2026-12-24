@@ -13,9 +13,9 @@ public sealed record Project(
     bool InProgress = false,
     string Demo = "");
 
-// The entries up to 2025 mirror the Projects section of resume.tex in the repo root.
-// Older ones are on the site only.
-// Newest first, by the date each project started. The home page shows the first three.
+// The first seven entries mirror the Projects section of resume.tex in the repo root.
+// The others are on the site only.
+// The home page shows the first three.
 public static class ProjectCatalog
 {
     public static readonly Project[] All =
@@ -58,6 +58,54 @@ public static class ProjectCatalog
             ["HTML", "CSS"],
             "https://github.com/CatalinButacu/BTW_Apr2021", 101,
             Demo: "https://catalinbutacu.github.io/BTW_Apr2021/"),
+        new("epassword-manager", "EPasswordManager", "Personal project", "2026", 2026,
+            "A password manager, in progress.",
+            ["C++", "Qt", "CMake"],
+            "https://github.com/CatalinButacu/EPasswordManager", 179),
+        new("web-workshop", "BEST web workshop", "Workshop", "2026", 2026,
+            "Workshop materials and starter kits for building a first website.",
+            ["HTML", "CSS", "JavaScript"],
+            "https://github.com/CatalinButacu/Workshop-BEST", 137),
+        new("evacuation-routes", "Disaster evacuation routes", "University team project", "2026", 2026,
+            "Agents that learn evacuation routes while hazards spread.",
+            ["Python", "Dyna-Q"],
+            "https://github.com/CatalinButacu/Disaster-Evacuation-Route-Planning", 120),
+        new("ant-colony", "Ant colony simulation", "Simulation", "2025", 2025,
+            "Ants that search for food on a graph and follow pheromone trails.",
+            ["Python", "Mesa"],
+            "https://github.com/CatalinButacu/Ant-Colony-Problem", 308),
+        new("zenith", "Zenith", "Personal project", "2025", 2025,
+            "A map of commute times, to help choose a home.",
+            ["React", "Leaflet"],
+            "https://github.com/CatalinButacu/Zenith", 266),
+        new("gamification-tool", "BEST gamification tool", "Mentoring", "2025", 2025,
+            "I mentored 4 students who built an internal tool for BEST Iași, an NGO.",
+            ["React", "TypeScript", "Firebase"],
+            "https://github.com/bestiasi/gamification-tool-2025-react", 271),
+        new("bachelor-thesis", "Bachelor thesis: robot arm control", "BSc thesis", "2024", 2024,
+            "A model that learns robot arm actions from camera recordings.",
+            ["Python", "PyTorch", "RH20T"],
+            "https://github.com/CatalinButacu/Bachelor_Degree_Project", 41),
+        new("battleship", "Battleship expert system", "University team project", "2024", 2024,
+            "Team of three: a rule-based opponent with a graphical interface.",
+            ["CLIPS", "Python"],
+            "https://github.com/CatalinButacu/SBC-1404A-TEAM-6", 285),
+        new("board-protocols", "Board communication protocols", "Course project", "2024", 2024,
+            "Master-slave and token-based protocols on a BIG8051 board.",
+            ["C", "8051"],
+            "https://github.com/CatalinButacu/CSC-1404A-Project-3", 67),
+        new("face-blur", "Face detection and blurring", "Course project", "2023", 2023,
+            "Finds and blurs faces in images and live video.",
+            ["MATLAB"],
+            "https://github.com/CatalinButacu/SVA-1305B-Project-32", 78),
+        new("pedometer", "Pedometer app", "University team project", "2023", 2023,
+            "A step counter for Android. Team project, I was team leader.",
+            ["Java", "Android"],
+            "https://github.com/CatalinButacu/PIP-1305B-TEAM-4", 206),
+        new("it-marathon", "IT Marathon", "Web app", "2022", 2022,
+            "Team of two: a social media front end with a mock API, built on an open-source project.",
+            ["Vue"],
+            "https://github.com/CatalinButacu/IT_Marathon__Internship_Assistance", 295),
     ];
 
     public static Project? Find(string slug) => All.FirstOrDefault(project => project.Slug == slug);
