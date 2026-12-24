@@ -1,20 +1,28 @@
-@* Years newest first; projects are linked chips, work and study are dashed ones. *@
-<Section Id="timeline" Eyebrow="Timeline" Title="Work and study, year by year">
+@* Every project by year, newest first. Work and study are on the About page. *@
+<Section Id="timeline" Eyebrow="Timeline" Title="Projects, year by year"
+         Subtitle="@($"{ProjectHistory.All.Length} projects, from a first website to a research dissertation.")">
     <div class="timeline">
         <ol>
-            @foreach (var year in Years)
+            <li>
+                <span class="dot next" aria-hidden="true"></span>
+                <time datetime="2027">2027</time>
+                <p class="soon">Coming soon.</p>
+            </li>
+            @foreach (var year in ProjectHistory.All.GroupBy(entry => entry.Year))
             {
                 <li>
                     <span class="dot" aria-hidden="true"></span>
-                    <time datetime="@year">@year</time>
-                    <ul aria-label="@year">
-                        @foreach (var project in ProjectCatalog.All.Where(p => p.StartYear == year))
+                    <time datetime="@year.Key">@year.Key</time>
+                    <ul aria-label="@year.Key">
+                        @foreach (var entry in year)
                         {
-                            <li><a class="entry" href="projects/@(project.Slug)/">@project.Title</a></li>
-                        }
-                        @foreach (var milestone in Milestones.All.Where(m => m.Year == year))
-                        {
-                            <li><span class="entry plain">@milestone.Name</span></li>
+                            <li>
+                                <a class="surface entry" href="@entry.Href">
+                                    <strong>@entry.Title</strong>
+                                    <span>@entry.Line</span>
+                                    <small>@entry.Tech</small>
+                                </a>
+                            </li>
                         }
                     </ul>
                 </li>
@@ -22,11 +30,3 @@
         </ol>
     </div>
 </Section>
-
-@code {
-    private static readonly int[] Years = ProjectCatalog.All.Select(p => p.StartYear)
-        .Concat(Milestones.All.Select(m => m.Year))
-        .Distinct()
-        .OrderByDescending(year => year)
-        .ToArray();
-}

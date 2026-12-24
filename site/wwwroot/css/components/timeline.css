@@ -66,7 +66,7 @@
   background: var(--bg);
 }
 
-.timeline ol > li:first-child .dot {
+.timeline ol > li:nth-child(2) .dot {
   background: var(--accent);
 }
 
@@ -78,47 +78,40 @@
 }
 
 .timeline ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  padding-top: 0.25rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 0.75rem;
 }
 
 .timeline .entry {
-  display: inline-flex;
-  align-items: center;
+  display: flex;
+  flex-direction: column;
   gap: 0.375rem;
-  padding: 0.25rem 0.75rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-pill);
-  background: var(--surface);
+  height: 100%;
+  padding: 0.875rem 1rem;
+  border-radius: 0.75rem;
   color: var(--fg);
-  font-size: 0.875rem;
   text-decoration: none;
-  transition:
-    border-color 0.2s,
-    color 0.2s;
+  transition: border-color 0.2s;
 }
 
-.timeline .entry::before {
-  content: "";
-  width: 0.375rem;
-  height: 0.375rem;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
-.timeline a.entry:hover {
+.timeline .entry:hover {
   border-color: var(--accent);
-  color: var(--accent);
+  text-decoration: none;
 }
 
-.timeline .entry.plain {
-  border-style: dashed;
-  background: transparent;
+.timeline .entry span {
   color: var(--fg-muted);
+  font-size: 0.875rem;
 }
 
-.timeline .entry.plain::before {
-  display: none;
+.timeline .entry small {
+  margin-top: auto;
+  color: var(--accent);
+  font-size: 0.8125rem;
+}
+
+.timeline .soon {
+  margin: 0.375rem 0 0;
+  color: var(--fg-muted);
 }
