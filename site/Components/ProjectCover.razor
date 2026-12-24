@@ -1,4 +1,9 @@
-@* A plain colour band at the top of a project card. *@
+@* The drawing of a project: on its card and at the top of its page. *@
 <div class="cover" aria-hidden="true">
     <span class="cover-grid"></span>
+    @((MarkupString)ProjectArt.For(Slug))
 </div>
+
+@code {
+    [Parameter, EditorRequired] public string Slug { get; set; } = "";
+}

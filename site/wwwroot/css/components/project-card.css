@@ -68,25 +68,41 @@
   min-width: 0;
   overflow: hidden;
   border-radius: var(--radius-card);
-  color: inherit;
-  text-decoration: none;
   box-shadow: var(--shadow-elev-2);
   transition:
     transform 0.3s var(--ease-out-expo),
-    box-shadow 0.3s var(--ease-out-expo);
+    box-shadow 0.3s var(--ease-out-expo),
+    border-color 0.3s var(--ease-out-expo);
 }
 
-.project-card:hover {
-  text-decoration: none;
+/* The card draws its own outline, so nothing inside it can cover a part of it. */
+.project-card:hover,
+.project-card:focus-within {
+  border-color: var(--accent);
   box-shadow: var(--shadow-elev-3);
   transform: translateY(-4px);
+}
+
+.card-link {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  color: inherit;
+}
+
+.card-link:hover {
+  text-decoration: none;
+}
+
+.project-card .try-it {
+  margin: 0 1.25rem 1.25rem;
 }
 
 /* Project cover */
 .cover {
   --cover-ink: var(--paper);
   position: relative;
-  height: 3.5rem;
+  aspect-ratio: 2 / 1;
   overflow: hidden;
   background: var(--ink);
 }
@@ -170,4 +186,21 @@
   font-variant-numeric: slashed-zero tabular-nums;
   font-size: 0.8125rem;
   color: var(--fg-subtle);
+}
+
+.cover svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--cover-ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cover svg .hi {
+  stroke: color-mix(in oklch, var(--accent) 45%, var(--cover-ink));
+  stroke-width: 2.75;
 }

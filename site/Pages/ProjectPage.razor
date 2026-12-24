@@ -28,10 +28,12 @@ else
                     <span>@Project.Year</span>
                 </p>
             </div>
+
+            <ProjectCover Slug="@Slug" />
         </header>
 
         <div class="detail-body">
-            <ProjectWriteUp Detail="ProjectDetails.For(Slug)" />
+            <ProjectWriteUp Detail="@(ProjectDetails.For(Slug) ?? throw new InvalidOperationException($"No write-up for '{Slug}'."))" />
             <ProjectStack Project="Project" />
         </div>
     </article>

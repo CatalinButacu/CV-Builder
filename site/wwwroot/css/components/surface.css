@@ -29,24 +29,11 @@
   }
 }
 
-.gradient-border {
-  position: relative;
-}
-
-.gradient-border::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  border: 1px solid var(--accent);
-  opacity: 0;
-  transition: opacity 0.3s var(--ease-out-expo);
-  pointer-events: none;
-}
-
-.gradient-border:hover::before,
-.gradient-border:focus-within::before {
-  opacity: 1;
+/* Cards are solid; only the header lets the backdrop show through. */
+main .surface {
+  background: var(--surface);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 .mono-label {

@@ -11,6 +11,22 @@
   font-size: 0.875rem;
 }
 
+.detail-head {
+  display: grid;
+  gap: 2rem;
+}
+
+.detail-head .cover {
+  border-radius: var(--radius-card);
+}
+
+@media (min-width: 64rem) {
+  .detail-head {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: center;
+  }
+}
+
 .detail-copy {
   display: grid;
   gap: 1.25rem;
