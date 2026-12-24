@@ -16,6 +16,7 @@ public static class ProjectHistory
         Repo(2026, "BEST web workshop", "Workshop", "Workshop materials and starter kits for building a first website.", "HTML · CSS · JavaScript", GitHub + "Workshop-BEST"),
         Page(2026, "text2motion", "Motion generation", "MSc dissertation: text to human motion in real time.", "Python · S6/Mamba"),
         Page(2026, "smart-firewall", "Smart Firewall", "Team project. My part: traffic clusters turned into Snort rules.", "Python · DBSCAN"),
+        Repo(2026, "Disaster evacuation routes", "University team project", "Agents that learn evacuation routes while hazards spread.", "Python · Dyna-Q", GitHub + "Disaster-Evacuation-Route-Planning"),
 
         Page(2025, "hand-gesture", "Hand Gesture", "Team project. My part: live detection on the board, CPU and NPU.", "NXP i.MX · YOLOv5n"),
         Repo(2025, "Ant colony simulation", "Simulation", "Ants that search for food on a graph and follow pheromone trails.", "Python · Mesa", GitHub + "Ant-Colony-Problem"),
@@ -25,6 +26,7 @@ public static class ProjectHistory
         Page(2025, "brain-age", "Brain-Age", "8th place nationally, WiDS Datathon 2025 University Edition.", "ElasticNet · fMRI"),
         Page(2025, "metaheuristics", "Metaheuristic Framework", "A library of optimisation algorithms.", "Python"),
 
+        Repo(2024, "Bachelor thesis: robot arm control", "BSc thesis", "A model that learns robot arm actions from camera recordings.", "Python · PyTorch · RH20T", GitHub + "Bachelor_Degree_Project"),
         Repo(2024, "Battleship expert system", "University team project", "Team of three: a rule-based opponent with a graphical interface.", "CLIPS · Python", GitHub + "SBC-1404A-TEAM-6"),
         Repo(2024, "Board communication protocols", "Course project", "Master-slave and token-based protocols on a BIG8051 board.", "C · 8051", GitHub + "CSC-1404A-Project-3"),
 
