@@ -28,7 +28,7 @@ public static class ProjectDetails
                 ]),
             ]),
         ["fiicode-2022"] = new(
-            "A platform where citizens report problems to their town hall. We started it at FiiCode 2022, Web and Mobile round: Catalin, Paul and Radu. Then we forgot about it. Now it is back online as a demo, and it is not an official service of any town hall.",
+            "A platform where citizens report problems to their town hall. We started it at FiiCode 2022, Web and Mobile round: Catalin, Paul and Radu. Then we forgot about it. It is not an official service of any town hall.",
             [
                 new("In the online demo",
                 [
@@ -51,11 +51,6 @@ public static class ProjectDetails
                 [
                     "Developed and maintained the event website with HTML, CSS and JavaScript.",
                     "Worked with the design and marketing responsibles on content, branding and technical setup.",
-                ]),
-                new("Back online",
-                [
-                    "The missing files are restored and every file now loads from the site itself.",
-                    "The logo and the dead links point to bestis.ro.",
                 ]),
             ]),
         ["smart-firewall"] = new(
