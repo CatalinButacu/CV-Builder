@@ -13,10 +13,15 @@ public sealed record Project(
     bool InProgress = false);
 
 // Mirrors the Projects section of resume.tex in the repo root.
+// Newest first, by the date each project started. The home page shows the first three.
 public static class ProjectCatalog
 {
     public static readonly Project[] All =
     [
+        new("agentos", "AgentOS: Agentic Compliance Checking", "Learning project", "2026", 2026,
+            "A LangGraph pipeline of planner, retriever, verifier and judge agents that checks requirements against documents. Each finding cites its source spans.",
+            ["Python", "LangGraph", "FastAPI", "GraphRAG", "Docker"],
+            "https://github.com/CatalinButacu/AgentOS", 120),
         new("text2motion", "Real-Time Generative Motion Modeling on SMPL-X", "MSc dissertation", "2026", 2026,
             "A Residual-FSQ tokenizer and a token-autoregressive S6/Mamba generator for bounded-memory streaming.",
             ["Python", "SMPL-X", "Residual-FSQ", "S6/Mamba", "GloVe"],
@@ -33,18 +38,14 @@ public static class ProjectCatalog
             "Full-stack RAG chatbot over the official Romanian ANMDM drug registry (7,555 entries) with hybrid retrieval.",
             ["React", "TypeScript", "FastAPI", "Postgres", "FAISS", "BM25", "Gemini", "Auth0", "Docker", "Terraform", "pytest"],
             "https://github.com/CatalinButacu/General-Medical-Assistant", 215),
-        new("agentos", "AgentOS: Agentic Compliance Checking", "Learning project", "2026", 2026,
-            "A LangGraph pipeline of planner, retriever, verifier and judge agents that checks requirements against documents. Each finding cites its source spans.",
-            ["Python", "LangGraph", "FastAPI", "GraphRAG", "Docker"],
-            "https://github.com/CatalinButacu/AgentOS", 120),
-        new("metaheuristics", "Metaheuristic Framework", "Library", "2025", 2025,
-            "Python library of genetic algorithms, differential evolution and random search, benchmarked on standard test functions.",
-            ["Python", "Genetic Algorithms", "Differential Evolution", "Random Search"],
-            "https://github.com/CatalinButacu/OCS_FRAMEWORK", 75),
         new("brain-age", "fMRI Brain-Age Prediction", "Competition", "2025", 2025,
             "Gender-stratified ElasticNet pipeline on ~20k fMRI features; ranked 8th nationally at the WiDS Datathon 2025 University Edition.",
             ["ElasticNet", "Spectral feature selection", "fMRI"],
             "https://github.com/CatalinButacu/WiDS-Datathon2025-University", 340),
+        new("metaheuristics", "Metaheuristic Framework", "Library", "2025", 2025,
+            "Python library of genetic algorithms, differential evolution and random search, benchmarked on standard test functions.",
+            ["Python", "Genetic Algorithms", "Differential Evolution", "Random Search"],
+            "https://github.com/CatalinButacu/OCS_FRAMEWORK", 75),
     ];
 
     public static Project? Find(string slug) => All.FirstOrDefault(project => project.Slug == slug);
