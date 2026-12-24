@@ -35,7 +35,6 @@ public static class ProjectHistory
 
         Repo(2022, "FiiCode 2022", "Web app", "A web platform for regional administration.", "React", GitHub + "FiiCode2022"),
         Repo(2022, "IT Marathon", "Web app", "Social media front end with a mock API.", "Vue", GitHub + "IT_Marathon__Internship_Assistance"),
-        Repo(2022, "Browser game", "Game", "A small game against the computer, playable online.", "JavaScript", GitHub + "JS-game"),
 
         Repo(2021, "Best Training Weekend", "Website", "Website for an educational event of LOCAL BEST Group Iași.", "HTML · CSS", GitHub + "BTW_Apr2021"),
     ];
