@@ -37,7 +37,7 @@ public static class ProjectHistory
             "https://town-square.butacu-catalin.workers.dev/"),
         Repo(2022, "IT Marathon", "Web app", "Team of two: a social media front end with a mock API.", "Vue", GitHub + "IT_Marathon__Internship_Assistance"),
 
-        Repo(2021, "Best Training Weekend", "Website", "Website for an educational event of LOCAL BEST Group Iași. Back online.", "HTML · CSS", GitHub + "BTW_Apr2021",
+        Repo(2021, "BEST Training Weekend", "Website", "Website for an educational event of LOCAL BEST Group Iași. Back online.", "HTML · CSS", GitHub + "BTW_Apr2021",
             "https://catalinbutacu.github.io/BTW_Apr2021/"),
     ];
 
