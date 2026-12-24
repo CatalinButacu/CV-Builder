@@ -10,7 +10,8 @@ public sealed record Project(
     string[] Stack,
     string Repo,
     int Hue,
-    bool InProgress = false);
+    bool InProgress = false,
+    string Demo = "");
 
 // Mirrors the Projects section of resume.tex in the repo root.
 // Newest first, by the date each project started. The home page shows the first three.

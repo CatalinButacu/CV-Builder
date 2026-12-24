@@ -54,12 +54,15 @@
 
 .project-grid > li {
   display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
   min-width: 0;
 }
 
 /* Project card */
 .project-card {
   display: flex;
+  flex: 1;
   flex-direction: column;
   width: 100%;
   min-width: 0;
