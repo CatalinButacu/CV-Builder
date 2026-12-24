@@ -33,11 +33,11 @@ public static class ProjectHistory
         Repo(2023, "Face detection and blurring", "Course project", "Finds and blurs faces in images and live video.", "MATLAB", GitHub + "SVA-1305B-Project-32"),
         Repo(2023, "Pedometer app", "University team project", "A step counter for Android. Team project, I was team leader.", "Java · Android", GitHub + "PIP-1305B-TEAM-4"),
 
-        Repo(2022, "FiiCode 2022", "Competition", "Team of two at a web contest: a platform for citizens and town halls, finished in 2026.", "React · Cloudflare D1", GitHub + "FiiCode2022",
+        Repo(2022, "FiiCode 2022", "Competition", "Team of two at a web contest: a platform for citizens and town halls. Back online as a demo.", "React · Cloudflare D1", GitHub + "FiiCode2022",
             "https://town-square.butacu-catalin.workers.dev/"),
         Repo(2022, "IT Marathon", "Web app", "Team of two: a social media front end with a mock API.", "Vue", GitHub + "IT_Marathon__Internship_Assistance"),
 
-        Repo(2021, "Best Training Weekend", "Website", "Website for an educational event of LOCAL BEST Group Iași.", "HTML · CSS", GitHub + "BTW_Apr2021",
+        Repo(2021, "Best Training Weekend", "Website", "Website for an educational event of LOCAL BEST Group Iași. Back online.", "HTML · CSS", GitHub + "BTW_Apr2021",
             "https://catalinbutacu.github.io/BTW_Apr2021/"),
     ];
 
