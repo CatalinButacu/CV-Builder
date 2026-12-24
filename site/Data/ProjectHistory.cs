@@ -50,6 +50,6 @@ public static class ProjectHistory
 
     // A project without a page of its own. Its cover colour comes from its title.
     private static HistoryEntry Repo(int year, string title, string kind, string line, string tech, string url, string demo = "") =>
-        new(year, title, line, tech, url,
+        new(year, title, line, tech, demo != "" ? demo : url,
             new Project("", title, kind, $"{year}", year, line, tech.Split(" · "), url, title.Sum(c => c) % 360, Demo: demo));
 }
