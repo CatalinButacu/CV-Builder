@@ -11,7 +11,7 @@ public static class ProjectHistory
 
     public static readonly HistoryEntry[] All =
     [
-        Repo(2026, "EPasswordManager", "Personal project", "A password manager, in progress.", "C++ · CMake", GitHub + "EPasswordManager"),
+        Repo(2026, "EPasswordManager", "Personal project", "A password manager, in progress.", "C++ · Qt · CMake", GitHub + "EPasswordManager"),
         Page(2026, "agentos", "AgentOS", "Agents that check requirements against documents.", "Python · LangGraph"),
         Repo(2026, "BEST web workshop", "Workshop", "Workshop materials and starter kits for building a first website.", "HTML · CSS · JavaScript", GitHub + "Workshop-BEST"),
         Page(2026, "text2motion", "Motion generation", "MSc dissertation: text to human motion in real time.", "Python · S6/Mamba"),
@@ -22,8 +22,8 @@ public static class ProjectHistory
         Repo(2025, "Ant colony simulation", "Simulation", "Ants that search for food on a graph and follow pheromone trails.", "Python · Mesa", GitHub + "Ant-Colony-Problem"),
         Page(2025, "med-assist", "Med Assist", "Search assistant over the Romanian drug registry.", "FastAPI · React · FAISS"),
         Repo(2025, "Zenith", "Personal project", "A map of commute times, to help choose a home.", "React · Leaflet", GitHub + "Zenith"),
-        Repo(2025, "BEST gamification tool", "Mentoring", "I mentored 4 students who built an internal tool for BEST Iași, an NGO.", "React · TypeScript", "https://github.com/bestiasi/gamification-tool-2025-react"),
-        Page(2025, "brain-age", "Brain-Age", "8th place nationally, WiDS Datathon 2025 University Edition.", "ElasticNet · fMRI"),
+        Repo(2025, "BEST gamification tool", "Mentoring", "I mentored 4 students who built an internal tool for BEST Iași, an NGO.", "React · TypeScript · Firebase", "https://github.com/bestiasi/gamification-tool-2025-react"),
+        Page(2025, "brain-age", "Brain-Age", "Team of two. 8th place, WiDS Datathon 2025 University Edition.", "ElasticNet · fMRI"),
         Page(2025, "metaheuristics", "Metaheuristic Framework", "A library of optimisation algorithms.", "Python"),
 
         Repo(2024, "Bachelor thesis: robot arm control", "BSc thesis", "A model that learns robot arm actions from camera recordings.", "Python · PyTorch · RH20T", GitHub + "Bachelor_Degree_Project"),
@@ -33,8 +33,8 @@ public static class ProjectHistory
         Repo(2023, "Face detection and blurring", "Course project", "Finds and blurs faces in images and live video.", "MATLAB", GitHub + "SVA-1305B-Project-32"),
         Repo(2023, "Pedometer app", "University team project", "A step counter for Android. Team project, I was team leader.", "Java · Android", GitHub + "PIP-1305B-TEAM-4"),
 
-        Repo(2022, "FiiCode 2022", "Web app", "A web platform for regional administration.", "React", GitHub + "FiiCode2022"),
-        Repo(2022, "IT Marathon", "Web app", "Social media front end with a mock API.", "Vue", GitHub + "IT_Marathon__Internship_Assistance"),
+        Repo(2022, "FiiCode 2022", "Competition", "Team of two at a web contest: an unfinished site for a town hall.", "React", GitHub + "FiiCode2022"),
+        Repo(2022, "IT Marathon", "Web app", "Team of two: a social media front end with a mock API.", "Vue", GitHub + "IT_Marathon__Internship_Assistance"),
 
         Repo(2021, "Best Training Weekend", "Website", "Website for an educational event of LOCAL BEST Group Iași.", "HTML · CSS", GitHub + "BTW_Apr2021"),
     ];

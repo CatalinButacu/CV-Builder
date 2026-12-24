@@ -15,19 +15,19 @@ public static class ProjectDetails
             [
                 new("Core contributions",
                 [
-                    "A Residual-FSQ tokenizer that outperforms MoMask.",
+                    "A grouped-residual FSQ tokenizer that reconstructs motion better than a matched residual VQ in all six tested sizes.",
                     "A token-autoregressive S6/Mamba generator for bounded-memory streaming.",
                 ]),
                 new("How it is built",
                 [
                     "Modular Python training and inference stack.",
                     "Differentiable soft-decode losses.",
-                    "GloVe text encoding.",
+                    "CLIP text encoder, with only its last layer trained.",
                     "Live SMPL-X visualization.",
                 ]),
             ]),
         ["smart-firewall"] = new(
-            "A university team project: an intelligent firewall deployed on Ubuntu Server and Kali Linux. I built the module that turns live traffic into Snort rules.",
+            "A university team project: a firewall against SQL injection, tested with an Ubuntu Server defence machine and a Kali Linux attacker. I built the module that turns live traffic into Snort rules.",
             [
                 new("My contribution",
                 [
@@ -52,7 +52,7 @@ public static class ProjectDetails
                 new("Team work",
                 [
                     "Training on a subset of the HaGRID dataset, with TFLite INT8 quantisation.",
-                    "CLAHE contrast preprocessing and temporal smoothing across frames to reduce false positives.",
+                    "ReLU in place of SiLU, so that the whole model runs on the NPU.",
                 ]),
             ]),
         ["agentos"] = new(
@@ -87,15 +87,16 @@ public static class ProjectDetails
                 ]),
                 new("Grounding and safety",
                 [
-                    "Prompt templates, evaluation checks and a tool-routing safety layer that ground recommendations in verified data.",
+                    "Prompt templates and evaluation checks that keep answers tied to registry data.",
+                    "Fixed rules send emergencies to 112. The language model cannot override them.",
                 ]),
                 new("Stack",
                 [
                     "React + TypeScript frontend.",
                     "Async FastAPI + Pydantic service over Postgres.",
                     "Auth0 JWT authentication.",
-                    "Docker, with Terraform-managed cloud infrastructure.",
-                    "pytest with mocked LLM and database layers.",
+                    "Docker, and a Terraform recipe for Oracle Cloud.",
+                    "pytest suite that runs against an in-memory database.",
                 ]),
             ]),
         ["metaheuristics"] = new(
@@ -120,11 +121,11 @@ public static class ProjectDetails
                 new("Approach",
                 [
                     "Gender-stratified ElasticNet model.",
-                    "Spectral feature selection.",
+                    "Feature selection with SelectKBest.",
                 ]),
                 new("Result",
                 [
-                    "Ranked 8th nationally at the WiDS Datathon 2025 University Edition.",
+                    "8th place, as a team of two, in the WiDS Datathon 2025 University Edition.",
                 ]),
             ]),
     };
