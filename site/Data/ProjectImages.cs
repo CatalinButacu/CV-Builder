@@ -8,7 +8,6 @@ public static class ProjectImages
     private static readonly Dictionary<string, string> BySlug = new()
     {
         ["text2motion"] = "Five frames of a generated skeleton motion.",
-        ["web-workshop"] = "The finished reference page of the workshop.",
         ["evacuation-routes"] = "The evacuation grid during a flood.",
         ["med-assist"] = "The start screen of Med Assist.",
         ["ant-colony"] = "Benchmark charts of steps needed by the ants on graphs of different sizes.",

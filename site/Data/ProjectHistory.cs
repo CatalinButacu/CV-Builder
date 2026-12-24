@@ -10,7 +10,6 @@ public static class ProjectHistory
     [
         Page(2026, "epassword-manager", "EPasswordManager", "A password manager, in progress.", "C++ · Qt · CMake"),
         Page(2026, "agentos", "AgentOS", "Agents that check requirements against documents.", "Python · LangGraph"),
-        Page(2026, "web-workshop", "BEST web workshop", "Workshop materials and starter kits for building a first website.", "HTML · CSS · JavaScript"),
         Page(2026, "text2motion", "Motion generation", "MSc dissertation: text to human motion in real time.", "Python · S6/Mamba"),
         Page(2026, "smart-firewall", "Smart Firewall", "Team project. My part: traffic clusters turned into Snort rules.", "Python · DBSCAN"),
         Page(2026, "evacuation-routes", "Disaster evacuation routes", "Agents that learn evacuation routes while hazards spread.", "Python · Dyna-Q"),

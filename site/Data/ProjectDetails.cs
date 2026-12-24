@@ -55,16 +55,6 @@ public static class ProjectDetails
                     "Windows first, with Android planned.",
                 ]),
             ]),
-        ["web-workshop"] = new(
-            "Materials and starter kits for a BEST Iași workshop on building a first website.",
-            [
-                new("Starter kits",
-                [
-                    "A blank kit to start a site from zero.",
-                    "A broken page with problems to find with Lighthouse.",
-                    "A finished reference page to compare with.",
-                ]),
-            ]),
         ["evacuation-routes"] = new(
             "A university team project: several agents learn evacuation routes while hazards spread.",
             [
