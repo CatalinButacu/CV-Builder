@@ -39,7 +39,7 @@
 
 .section-title {
   margin: 0;
-  font-size: clamp(1.875rem, 4vw, 3rem);
+  font-size: var(--text-title);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.03em;
@@ -49,7 +49,7 @@
 
 .section-subtitle {
   margin: 1rem 0 0;
-  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  font-size: var(--text-lede);
   color: var(--fg-muted);
   text-wrap: pretty;
 }

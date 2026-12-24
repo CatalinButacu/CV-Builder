@@ -13,21 +13,19 @@ else
         <a class="back" href="projects/">← All projects</a>
 
         <header class="detail-head">
-            <ProjectCover Project="Project" />
-
             <div class="detail-copy">
                 <ProjectBadges Project="Project" />
                 <h1>@Project.Title</h1>
                 <p class="lede">@Project.Summary</p>
-                @if (Project.Demo != "")
-                {
-                    <p class="actions">
+                <p class="actions">
+                    @if (Project.Demo != "")
+                    {
                         <a class="btn primary" href="@Project.Demo" target="_blank" rel="noopener">Open the site ↗</a>
-                    </p>
-                }
+                    }
+                    <a class="btn @(Project.Demo != "" ? "secondary" : "primary")" href="@Project.Repo" target="_blank" rel="noopener">GitHub ↗</a>
+                </p>
                 <p class="meta">
                     <span>@Project.Year</span>
-                    <a href="@Project.Repo" target="_blank" rel="noopener">GitHub ↗</a>
                 </p>
             </div>
         </header>

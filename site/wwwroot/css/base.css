@@ -27,6 +27,13 @@
     U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
+:root {
+  --text-title: clamp(1.875rem, 4vw, 3rem);
+  --text-lede: clamp(1rem, 1.4vw, 1.125rem);
+  --text-heading: 1.125rem;
+  --text-body: 0.9375rem;
+}
+
 *,
 *::before,
 *::after {

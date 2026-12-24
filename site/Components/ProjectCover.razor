@@ -1,9 +1,4 @@
-@* Generated cover: a gradient in the project's hue with its title as a watermark. *@
+@* A plain colour band at the top of a project card. *@
 <div class="cover" aria-hidden="true">
     <span class="cover-grid"></span>
-    <span class="watermark">@Project.Title</span>
 </div>
-
-@code {
-    [Parameter, EditorRequired] public Project Project { get; set; } = default!;
-}
