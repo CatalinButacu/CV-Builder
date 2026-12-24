@@ -1,9 +1,21 @@
-@* The drawing of a project: on its card and at the top of its page. *@
-<div class="cover" aria-hidden="true">
-    <span class="cover-grid"></span>
-    @((MarkupString)ProjectArt.For(Slug))
-</div>
+@* The preview of a project: a picture from the project, or its drawing if there is none yet.
+   On a card it is decoration. On the project page it carries a description. *@
+@if (ProjectImages.Description(Slug) is { } description)
+{
+    <div class="cover photo">
+        <img src="@ProjectImages.Path(Slug)" alt="@(Described ? description : "")" width="1200" height="600"
+             loading="@(Described ? "eager" : "lazy")" />
+    </div>
+}
+else
+{
+    <div class="cover" aria-hidden="true">
+        <span class="cover-grid"></span>
+        @((MarkupString)ProjectArt.For(Slug))
+    </div>
+}
 
 @code {
     [Parameter, EditorRequired] public string Slug { get; set; } = "";
+    [Parameter] public bool Described { get; set; }
 }

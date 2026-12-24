@@ -94,10 +94,6 @@
   text-decoration: none;
 }
 
-.project-card .try-it {
-  margin: 0 1.25rem 1.25rem;
-}
-
 /* Project cover */
 .cover {
   --cover-ink: var(--paper);
@@ -186,6 +182,13 @@
   font-variant-numeric: slashed-zero tabular-nums;
   font-size: 0.8125rem;
   color: var(--fg-subtle);
+}
+
+.cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .cover svg {
