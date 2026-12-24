@@ -1,5 +1,5 @@
 @* A project tile: generated cover, badges, summary, stack chips and year. *@
-<a class="project-card surface gradient-border" href="projects/@(Project.Slug)/">
+<a class="project-card surface gradient-border" href="@(HasPage ? $"projects/{Project.Slug}/" : Project.Repo)">
     <ProjectCover Project="Project" />
 
     <div class="body">
@@ -21,13 +21,16 @@
 
         <div class="foot">
             <span>@Project.Year</span>
-            <span>Details →</span>
+            <span>@(HasPage ? "Details →" : "GitHub ↗")</span>
         </div>
     </div>
 </a>
 
 @code {
     private const int MaxChips = 5;
+
+    // A project with no slug has no page here, so its card opens the repository.
+    private bool HasPage => Project.Slug != "";
 
     [Parameter, EditorRequired] public Project Project { get; set; } = default!;
 }

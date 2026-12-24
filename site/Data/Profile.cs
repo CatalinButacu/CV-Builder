@@ -119,6 +119,10 @@ public static class Profile
 
     public static readonly Organisation Volunteering = new("LOCAL BEST Group Iași", "Iași, RO",
     [
+        new("Mentor | BEST Iași Gamification Tool", "Summer 2025",
+        [
+            "Mentored 4 students who built an internal gamification tool for BEST Iași, in React and TypeScript.",
+        ]),
         new("IT Department Coordinator", "Sep 2023 – Aug 2024",
         [
             "Directed IT operations and maintained technical infrastructure across organisational events.",

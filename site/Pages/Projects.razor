@@ -2,7 +2,7 @@
 @using System.Text.Json
 
 <Section Eyebrow="Work" Title="Projects" PageHeading="true"
-         Subtitle="Generative AI, computer vision, security and optimisation work with public source code.">
+         Subtitle="AI, security, embedded and web work, newest first, each with public source code.">
     <div data-project-list>
         <div class="project-filters" role="group" aria-label="Filter projects" hidden>
             <label>
@@ -28,9 +28,9 @@
             <button type="button" class="btn secondary" data-project-reset>Clear filters</button>
         </div>
 
-        <p class="project-results" role="status">@ProjectCatalog.All.Length projects</p>
+        <p class="project-results" role="status">@Cards.Length projects</p>
         <ul class="project-grid">
-            @foreach (var project in ProjectCatalog.All)
+            @foreach (var project in Cards)
             {
                 <li data-kind="@project.Kind" data-stack="@JsonSerializer.Serialize(project.Stack)">
                     <ProjectCard Project="project" />
@@ -43,9 +43,11 @@
 <script src="js/project-filters.js" defer></script>
 
 @code {
-    private static readonly string[] Kinds = ProjectCatalog.All.Select(project => project.Kind)
+    private static readonly Project[] Cards = ProjectHistory.All.Select(entry => entry.Card).ToArray();
+
+    private static readonly string[] Kinds = Cards.Select(project => project.Kind)
         .Distinct().Order(StringComparer.OrdinalIgnoreCase).ToArray();
 
-    private static readonly string[] Technologies = ProjectCatalog.All.SelectMany(project => project.Stack)
+    private static readonly string[] Technologies = Cards.SelectMany(project => project.Stack)
         .Distinct().Order(StringComparer.OrdinalIgnoreCase).ToArray();
 }
