@@ -1,17 +1,29 @@
-@* The long description of a project: an introduction, then headed lists of points. *@
+@* The long description of a project. With a hook it reads as a short post;
+   otherwise it is an introduction followed by headed lists of points. *@
 <div class="prose">
     @if (Detail is not null)
     {
+        @if (Detail.Hook != "")
+        {
+            <p class="hook">@Detail.Hook</p>
+        }
         <p>@Detail.Intro</p>
         @foreach (var section in Detail.Sections)
         {
             <h2>@section.Heading</h2>
-            <ul>
-                @foreach (var point in section.Points)
-                {
-                    <li>@point</li>
-                }
-            </ul>
+            @if (section.Text != "")
+            {
+                <p>@section.Text</p>
+            }
+            else
+            {
+                <ul>
+                    @foreach (var point in section.Points)
+                    {
+                        <li>@point</li>
+                    }
+                </ul>
+            }
         }
     }
 </div>

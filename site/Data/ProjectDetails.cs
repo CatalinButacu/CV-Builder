@@ -1,58 +1,50 @@
 namespace Portfolio.Data;
 
-public sealed record ProjectSection(string Heading, string[] Points);
+// A section is one paragraph of a post, or a list of points.
+public sealed record ProjectSection(string Heading, string[] Points)
+{
+    public string Text { get; init; } = "";
 
-public sealed record ProjectDetail(string Intro, ProjectSection[] Sections);
+    public ProjectSection(string heading, string text) : this(heading, []) => Text = text;
+}
 
-// Long-form write-ups for the project pages, keyed by Project.Slug.
-// Mirrors the Projects section of resume.tex in the repo root. The write-ups of
-// projects from before 2025 are on the site only.
+public sealed record ProjectDetail(string Intro, ProjectSection[] Sections, string Hook = "");
+
+// Write-ups for the project pages, keyed by Project.Slug. One with a Hook is a short
+// post: how we thought, the biggest challenge, what we learned. Each post rests on a
+// commit or a report. Never make up a challenge or a lesson.
 public static class ProjectDetails
 {
     private static readonly Dictionary<string, ProjectDetail> BySlug = new()
     {
         ["text2motion"] = new(
-            "A real-time generative human motion modeling pipeline on SMPL-X, built as my MSc dissertation.",
+            "For my MSc I turn text into human motion, in real time.",
             [
-                new("Core contributions",
-                [
-                    "A grouped-residual FSQ tokenizer that reconstructs motion better than a matched residual VQ in all six tested sizes.",
-                    "A token-autoregressive S6/Mamba generator for bounded-memory streaming.",
-                ]),
-                new("How it is built",
-                [
-                    "Modular Python training and inference stack.",
-                    "Differentiable soft-decode losses.",
-                    "CLIP text encoder, with only its last layer trained.",
-                    "Live SMPL-X visualization.",
-                ]),
-            ]),
+                new("How I thought about it", "Generate the motion token by token and decode it as a stream, so memory stays bounded."),
+                new("The biggest challenge", "The decoder needs some context: tokens before, and sometimes tokens after. One function returned these two numbers in the wrong order. My causal model got 0 past tokens and 8 future ones. The live frames did not match the full decode, and the stream waited 0.8 s for a future it did not need."),
+                new("Why it stayed hidden", "The quality metrics decode the whole sequence. They never ran the streaming path."),
+                new("The fix", "Correct the order and add a test that fails on the old one. The stream now matches the full decode."),
+                new("What I learned", "Test the path that the user runs, not only the path that the metrics run."),
+            ],
+            "My model scored well offline. Live, it was wrong."),
         ["fiicode-2022"] = new(
-            "A platform where citizens report problems to their town hall. We started it at FiiCode 2022, Web and Mobile round: Catalin, Paul and Radu. Then we forgot about it. It is not an official service of any town hall.",
+            "We started this at FiiCode 2022: Catalin, Paul and Radu. It is a demo, not an official service of any town hall.",
             [
-                new("In the online demo",
-                [
-                    "Anyone can post, vote, comment and report, with no sign up.",
-                    "Posts can be saved as favourites and sorted by votes or date.",
-                    "A town hall panel shows the demo town, where a visitor can change the status of a post.",
-                    "Accounts are anonymous, links are refused and everything visitors write is removed every night.",
-                ]),
-                new("How it is built",
-                [
-                    "React and Vite for the pages.",
-                    "One Cloudflare Worker for the API and Cloudflare D1 for the data.",
-                    "The site turns read-only before it reaches the limits of the free plan.",
-                ]),
-            ]),
+                new("How I thought about it", "A visitor must be able to try it at once, with no sign up and no personal data."),
+                new("The biggest challenge", "To put it back online, it had to stay open to everyone, stay on a free plan and be hard to abuse."),
+                new("The fix", "Anonymous accounts, no links, removal after three reports, a reset every night and a read-only mode before the free limits."),
+                new("What I learned", "Decide what a visitor cannot do before you open the door."),
+            ],
+            "A public site where anyone can write is a risk."),
         ["best-training-weekend"] = new(
-            "The website of BEST Training Weekend, an educational event for students in Iași with free mentoring, training sessions and workshops. I was the IT responsible for the event.",
+            "The website of an educational event for students in Iași. I was the IT responsible.",
             [
-                new("My role",
-                [
-                    "Developed and maintained the event website with HTML, CSS and JavaScript.",
-                    "Worked with the design and marketing responsibles on content, branding and technical setup.",
-                ]),
-            ]),
+                new("How I thought about it", "A simple static website that presents the event, the programme and the partners."),
+                new("The biggest challenge", "To put it back online: some files were gone and some links led nowhere."),
+                new("The fix", "Restore the files, load every file from the site itself and point the dead links to bestis.ro."),
+                new("What I learned", "Keep every file with the site. What you borrow by link can disappear."),
+            ],
+            "Years later, the site was missing pieces."),
         ["epassword-manager"] = new(
             "An open-source password manager that I am building. It is in progress.",
             [
@@ -84,34 +76,32 @@ public static class ProjectDetails
                 ]),
             ]),
         ["ant-colony"] = new(
-            "A simulation of ants that search for food on a graph and follow pheromone trails.",
+            "A simulation of ants that search for food on a graph.",
             [
-                new("What can be changed",
-                [
-                    "The number of places and ants.",
-                    "How fast the pheromone trails fade and how often ants follow them.",
-                    "Where the food is placed, with benchmark runs to compare the settings.",
-                ]),
-            ]),
+                new("How I thought about it", "Draw the graph at every step, so the pheromone trails can be watched as they form."),
+                new("The biggest challenge", "The program had a memory leak: every new chart stayed open after it was shown."),
+                new("The fix", "Close each figure after it is drawn."),
+                new("What I learned", "What you create inside a loop, you must also close."),
+            ],
+            "Each redraw left one more chart in memory."),
         ["zenith"] = new(
-            "A personal project: a map of commute times, to help choose a home.",
+            "A map of travel times, to help choose a home.",
             [
-                new("What it does",
-                [
-                    "Takes up to three places you travel to, such as work or school.",
-                    "Draws travel time zones on the map for walking, cycling and public transport.",
-                    "Shows time estimates for the point under the pointer.",
-                ]),
-            ]),
+                new("How I thought about it", "Show on the map how far you can get from the places you visit, and redraw when you change them."),
+                new("The biggest challenge", "I found this when I repaired the project. Each change asks a routing service for new zones. A late reply for the old settings could arrive last and win."),
+                new("The fix", "Cancel the older requests when something changes, and leave a failed zone empty instead of showing the old one."),
+                new("What I learned", "Answers from a network do not arrive in the order of the questions."),
+            ],
+            "An old answer could replace a new one."),
         ["gamification-tool"] = new(
-            "An internal gamification tool for BEST Iași, an NGO. In the summer of 2025 I mentored the 4 students who built it.",
+            "In the summer of 2025 I mentored the 4 students who built this internal tool for BEST Iași.",
             [
-                new("The tool",
-                [
-                    "A web application in React and TypeScript, with Firebase for the data.",
-                    "A page for each department, with a leaderboard and a list of tasks.",
-                ]),
-            ]),
+                new("How I thought about it", "Load each page only when someone opens it, so the first load stays small."),
+                new("The biggest challenge", "After a new deploy, a tab that was already open asked for a page file that no longer existed."),
+                new("The fix", "Reload once when a file is missing, and at most once in 10 seconds, so a broken deploy cannot loop."),
+                new("What I learned", "A release does not end on the server. People still have the old version open."),
+            ],
+            "We deployed, and open tabs broke."),
         ["bachelor-thesis"] = new(
             "My BSc thesis: a model that learns robot arm actions from camera recordings.",
             [
@@ -132,15 +122,13 @@ public static class ProjectDetails
                 ]),
             ]),
         ["board-protocols"] = new(
-            "A course project: communication between BIG8051 boards, written in C.",
+            "A course team project: communication between BIG8051 boards, in C.",
             [
-                new("Protocols",
-                [
-                    "Master-slave: one board asks the others in turn.",
-                    "Token passing: the board that holds the token may send.",
-                    "Messages in ASCII hex or binary, over RS232 or RS485.",
-                ]),
-            ]),
+                new("How we thought about it", "Build two ways to share one line: a master that asks each board in turn, and a token that gives the right to send."),
+                new("The biggest challenge", "Messages arrived incomplete because data was stored wrongly. Later the master seemed to receive nothing, but we had only commented out the line that shows the message."),
+                new("What we learned", "Check how you observe a system before you change the system."),
+            ],
+            "The master board looked deaf. It was not."),
         ["face-blur"] = new(
             "A course project: a MATLAB application that finds faces and blurs them, to protect privacy.",
             [
@@ -154,13 +142,12 @@ public static class ProjectDetails
         ["pedometer"] = new(
             "An Android step counter built by a university team. I was the team leader.",
             [
-                new("In the app",
-                [
-                    "Detects steps with the motion sensor of the phone, in a background service.",
-                    "Works out the distance and the calories.",
-                    "User profiles and challenges.",
-                ]),
-            ]),
+                new("How we thought about it", "Keep the sensor code, the stored data and the screens in separate parts."),
+                new("The biggest challenge", "Keeping everyone's work fitting together."),
+                new("The fix", "Bring work into the shared branch often, even a task that was only partly done, so that others could start on theirs."),
+                new("What we learned", "Join the work early. Many small merges are easier than one large one."),
+            ],
+            "Seven weeks, one app, several people in the same code."),
         ["it-marathon"] = new(
             "A social media front end built by a team of two in 2022. It is built on the open-source social-media-frontend project by eevan7a9, and it uses a mock API.",
             [
@@ -201,65 +188,32 @@ public static class ProjectDetails
                 ]),
             ]),
         ["agentos"] = new(
-            "A solo learning project, built while preparing for the Microsoft Agentic AI Business Solutions Architect certification. Agents check requirements against source documents, and every finding stays traceable.",
+            "A solo learning project: agents check requirements against documents and cite their sources.",
             [
-                new("How it works",
-                [
-                    "A LangGraph pipeline: planner, retriever, verifier and an independent judge agent.",
-                    "Every finding cites the exact source spans. Findings below a groundedness threshold go to a human.",
-                    "Graph-based retrieval: lexical and semantic seeds, then each seed's parent section, under a token budget.",
-                    "Spans encrypted at rest, with role- and tenant-based access checks on every read.",
-                ]),
-                new("Measured",
-                [
-                    "On the sample documents, graph-based retrieval used 55% fewer evidence tokens than full-context input (189 against 418), with the same verdicts.",
-                ]),
-                new("Delivery",
-                [
-                    "FastAPI service with API-key authentication.",
-                    "Docker image. 67 unit tests run in CI on every push.",
-                    "Runs fully offline and deterministic.",
-                ]),
-            ]),
+                new("How I thought about it", "One agent verifies each claim and a separate judge can overrule it. Every finding points to the exact text that supports it."),
+                new("The biggest challenge", "A claim could pass because its words matched, even when the limit or the unit was wrong."),
+                new("The fix", "Compare the numbers and units themselves, and send partial matches and exceptions to a person."),
+                new("What I learned", "A score on the set you tune is not proof. False approvals fell to 0 on that set, but only from 8 of 11 to 5 of 11 on claims I had held back."),
+            ],
+            "My checker approved 29 of 38 false claims."),
         ["med-assist"] = new(
-            "A full-stack RAG chatbot over the Romanian official ANMDM drug registry, covering 7,555 entries.",
+            "A search assistant over the Romanian ANMDM drug registry, with 7,555 entries.",
             [
-                new("Hybrid retrieval feeding Google Gemini",
-                [
-                    "FAISS dense embeddings.",
-                    "BM25 sparse search.",
-                    "A cross-encoder reranker.",
-                ]),
-                new("Grounding and safety",
-                [
-                    "Prompt templates and evaluation checks that keep answers tied to registry data.",
-                    "Fixed rules send emergencies to 112. The language model cannot override them.",
-                ]),
-                new("Stack",
-                [
-                    "React + TypeScript frontend.",
-                    "Async FastAPI + Pydantic service over Postgres.",
-                    "Auth0 JWT authentication.",
-                    "Docker, and a Terraform recipe for Oracle Cloud.",
-                    "pytest suite that runs against an in-memory database.",
-                ]),
-            ]),
+                new("How I thought about it", "Answers must stay tied to the registry, and the checks must pass before a change goes in."),
+                new("The biggest challenge", "A rule in .gitignore for Python folders named lib/ also matched src/lib/ in the front end. Two new files were silently left out. The build worked locally only because the files were on my disk."),
+                new("The fix", "Limit the rule to the top folder, then add the two files."),
+                new("What I learned", "Passing on my machine says nothing about what is in the repository. Check a clean copy."),
+            ],
+            "Every check passed on my machine. Two files were not in the repository."),
         ["metaheuristics"] = new(
-            "A Python library of metaheuristic optimisation solvers.",
+            "A Python library to compare optimisation algorithms on test functions.",
             [
-                new("Solvers",
-                [
-                    "Canonical Genetic Algorithm.",
-                    "Real-Valued Genetic Algorithm.",
-                    "Differential Evolution.",
-                    "Random Search.",
-                ]),
-                new("Benchmarking",
-                [
-                    "Each solver is benchmarked on standard mathematical test functions.",
-                    "Automated CSV reporting and convergence visualisation.",
-                ]),
-            ]),
+                new("How I thought about it", "A random search should adapt its step size: wide while it explores, narrow when it is close."),
+                new("The biggest challenge", "One version did not converge. Its update multiplied the step by a number that was never below 1."),
+                new("The fix", "Base the update on the spread of the values, so that the step can also shrink."),
+                new("What I learned", "Check which directions an update can move, and print the values while it runs."),
+            ],
+            "My search could only take bigger steps."),
         ["brain-age"] = new(
             "A competition ML pipeline predicting biological brain age from roughly 20k fMRI neuroimaging connectivity features.",
             [

@@ -121,3 +121,9 @@
 .prose li::marker {
   color: var(--accent);
 }
+
+.prose .hook {
+  font-size: var(--text-lede);
+  font-weight: 700;
+  color: var(--fg);
+}
