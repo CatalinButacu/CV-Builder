@@ -5,7 +5,8 @@ public sealed record ProjectSection(string Heading, string[] Points);
 public sealed record ProjectDetail(string Intro, ProjectSection[] Sections);
 
 // Long-form write-ups for the project pages, keyed by Project.Slug.
-// Mirrors the Projects section of resume.tex in the repo root.
+// Mirrors the Projects section of resume.tex in the repo root. The write-ups of
+// projects from before 2025 are on the site only.
 public static class ProjectDetails
 {
     private static readonly Dictionary<string, ProjectDetail> BySlug = new()
@@ -24,6 +25,37 @@ public static class ProjectDetails
                     "Differentiable soft-decode losses.",
                     "CLIP text encoder, with only its last layer trained.",
                     "Live SMPL-X visualization.",
+                ]),
+            ]),
+        ["fiicode-2022"] = new(
+            "A platform where citizens report problems to their town hall. We started it at FiiCode 2022, Web and Mobile round: Catalin, Paul and Radu. Then we forgot about it. Now it is back online as a demo, and it is not an official service of any town hall.",
+            [
+                new("In the online demo",
+                [
+                    "Anyone can post, vote, comment and report, with no sign up.",
+                    "Posts can be saved as favourites and sorted by votes or date.",
+                    "A town hall panel shows the demo town, where a visitor can change the status of a post.",
+                    "Accounts are anonymous, links are refused and everything visitors write is removed every night.",
+                ]),
+                new("How it is built",
+                [
+                    "React and Vite for the pages.",
+                    "One Cloudflare Worker for the API and Cloudflare D1 for the data.",
+                    "The site turns read-only before it reaches the limits of the free plan.",
+                ]),
+            ]),
+        ["best-training-weekend"] = new(
+            "The website of BEST Training Weekend, an educational event for students in Iași with free mentoring, training sessions and workshops. I was the IT responsible for the event.",
+            [
+                new("My role",
+                [
+                    "Developed and maintained the event website with HTML, CSS and JavaScript.",
+                    "Worked with the design and marketing responsibles on content, branding and technical setup.",
+                ]),
+                new("Back online",
+                [
+                    "The missing files are restored and every file now loads from the site itself.",
+                    "The logo and the dead links point to bestis.ro.",
                 ]),
             ]),
         ["smart-firewall"] = new(

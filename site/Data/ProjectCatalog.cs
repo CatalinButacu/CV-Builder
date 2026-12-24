@@ -13,7 +13,8 @@ public sealed record Project(
     bool InProgress = false,
     string Demo = "");
 
-// Mirrors the Projects section of resume.tex in the repo root.
+// The entries up to 2025 mirror the Projects section of resume.tex in the repo root.
+// Older ones are on the site only.
 // Newest first, by the date each project started. The home page shows the first three.
 public static class ProjectCatalog
 {
@@ -47,6 +48,16 @@ public static class ProjectCatalog
             "Python library of genetic algorithms, differential evolution and random search, benchmarked on standard test functions.",
             ["Python", "Genetic Algorithms", "Differential Evolution", "Random Search"],
             "https://github.com/CatalinButacu/OCS_FRAMEWORK", 75),
+        new("fiicode-2022", "FiiCode 2022", "Competition", "2022", 2022,
+            "Team of three at a web contest: a platform for citizens and town halls. Back online as a demo.",
+            ["React", "Cloudflare D1"],
+            "https://github.com/CatalinButacu/FiiCode2022", 169,
+            Demo: "https://town-square.butacu-catalin.workers.dev/"),
+        new("best-training-weekend", "BEST Training Weekend", "Website", "2021", 2021,
+            "Website for an educational event of LOCAL BEST Group Iași. Back online.",
+            ["HTML", "CSS"],
+            "https://github.com/CatalinButacu/BTW_Apr2021", 101,
+            Demo: "https://catalinbutacu.github.io/BTW_Apr2021/"),
     ];
 
     public static Project? Find(string slug) => All.FirstOrDefault(project => project.Slug == slug);

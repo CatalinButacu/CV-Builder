@@ -1,6 +1,10 @@
 @* A project's kind, and a marker while it is still in progress. *@
 <div class="badges">
     <Badge Variant="accent">@Project.Kind</Badge>
+    @if (Project.Demo != "")
+    {
+        <Badge Variant="success" Dot="true">Live</Badge>
+    }
     @if (Project.InProgress)
     {
         <Badge Variant="warning" Dot="true">In progress</Badge>

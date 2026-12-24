@@ -62,6 +62,10 @@
   color: var(--fg-muted);
 }
 
+.detail-copy .actions {
+  margin: 0;
+}
+
 .detail-copy .meta {
   display: flex;
   flex-wrap: wrap;

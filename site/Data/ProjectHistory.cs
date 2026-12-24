@@ -33,12 +33,10 @@ public static class ProjectHistory
         Repo(2023, "Face detection and blurring", "Course project", "Finds and blurs faces in images and live video.", "MATLAB", GitHub + "SVA-1305B-Project-32"),
         Repo(2023, "Pedometer app", "University team project", "A step counter for Android. Team project, I was team leader.", "Java · Android", GitHub + "PIP-1305B-TEAM-4"),
 
-        Repo(2022, "FiiCode 2022", "Competition", "Team of three at a web contest: a platform for citizens and town halls. Back online as a demo.", "React · Cloudflare D1", GitHub + "FiiCode2022",
-            "https://town-square.butacu-catalin.workers.dev/"),
+        Page(2022, "fiicode-2022", "FiiCode 2022", "Team of three at a web contest: a platform for citizens and town halls. Back online as a demo.", "React · Cloudflare D1"),
         Repo(2022, "IT Marathon", "Web app", "Team of two: a social media front end with a mock API.", "Vue", GitHub + "IT_Marathon__Internship_Assistance"),
 
-        Repo(2021, "BEST Training Weekend", "Website", "Website for an educational event of LOCAL BEST Group Iași. Back online.", "HTML · CSS", GitHub + "BTW_Apr2021",
-            "https://catalinbutacu.github.io/BTW_Apr2021/"),
+        Page(2021, "best-training-weekend", "BEST Training Weekend", "Website for an educational event of LOCAL BEST Group Iași. Back online.", "HTML · CSS"),
     ];
 
     private static HistoryEntry Page(int year, string slug, string title, string line, string tech)
@@ -49,7 +47,7 @@ public static class ProjectHistory
     }
 
     // A project without a page of its own. Its cover colour comes from its title.
-    private static HistoryEntry Repo(int year, string title, string kind, string line, string tech, string url, string demo = "") =>
-        new(year, title, line, tech, demo != "" ? demo : url,
-            new Project("", title, kind, $"{year}", year, line, tech.Split(" · "), url, title.Sum(c => c) % 360, Demo: demo));
+    private static HistoryEntry Repo(int year, string title, string kind, string line, string tech, string url) =>
+        new(year, title, line, tech, url,
+            new Project("", title, kind, $"{year}", year, line, tech.Split(" · "), url, title.Sum(c => c) % 360));
 }

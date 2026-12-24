@@ -27,7 +27,7 @@
 </a>
 @if (HasDemo)
 {
-    <a class="btn secondary try-it" href="@Project.Repo" aria-label="Source code of @Project.Title">Source ↗</a>
+    <a class="btn secondary try-it" href="@Project.Demo" aria-label="Open the site of @Project.Title">Open the site ↗</a>
 }
 
 @code {
@@ -36,7 +36,7 @@
     // A project with no slug has no page here, so its card opens the repository.
     private bool HasPage => Project.Slug != "";
 
-    // A project that is online opens its website first.
+    // A project that is online has a button that opens its website.
     private bool HasDemo => Project.Demo != "";
     private string Link => HasPage ? $"projects/{Project.Slug}/" : HasDemo ? Project.Demo : Project.Repo;
 
