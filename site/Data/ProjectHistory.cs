@@ -18,6 +18,8 @@ public static class ProjectHistory
         Page(2025, "hand-gesture", "Hand Gesture", "Team project. My part: live detection on the board, CPU and NPU.", "NXP i.MX · YOLOv5n"),
         Page(2025, "med-assist", "Med Assist", "Search assistant over the Romanian drug registry.", "FastAPI · React · FAISS"),
         new(2025, "Zenith", "A map of commute times, to help choose a home.", "React · Leaflet", GitHub + "Zenith"),
+        new(2025, "BEST gamification tool", "I mentored 4 students who built an internal tool for BEST Iași, an NGO.", "React · TypeScript",
+            "https://github.com/bestiasi/gamification-tool-2025-react"),
         Page(2025, "brain-age", "Brain-Age", "8th place nationally, WiDS Datathon 2025 University Edition.", "ElasticNet · fMRI"),
         Page(2025, "metaheuristics", "Metaheuristic Framework", "A library of optimisation algorithms.", "Python"),
 
